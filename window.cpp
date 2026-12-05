@@ -1,0 +1,88 @@
+#include "nightmod.h"
+
+#define CLIENT_W        300
+#define CLIENT_H        72
+#define WND_STYLE       (WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX | WS_MINIMIZE)
+
+static char szAppName[] = "NightMode31";
+
+void SetModeIcon(HWND hWnd, BOOL bNight)
+{
+    HINSTANCE hInst = (HINSTANCE)GetWindowWord(hWnd, GWW_HINSTANCE);
+
+    SetClassWord(hWnd, GCW_HICON,
+                 (WORD)LoadIcon(hInst, MAKEINTRESOURCE(bNight ? IDI_NIGHT : IDI_DAY)));
+}
+
+LRESULT CALLBACK _export WndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam)
+{
+    switch (msg)
+    {
+    case WM_CREATE:
+        return OnCreate(hWnd);
+
+    case WM_TIMER:
+        OnTimer(hWnd, wParam);
+        return 0;
+
+    case WM_SYSCOLORCHANGE:
+        OnSysColorChange(hWnd);
+        return 0;
+
+    case WM_PAINT:
+        OnPaint(hWnd);
+        return 0;
+
+    case WM_DESTROY:
+        OnDestroy(hWnd);
+        return 0;
+    }
+    return DefWindowProc(hWnd, msg, wParam, lParam);
+}
+
+void ActivateMainWindow(void)
+{
+    HWND hWnd = FindWindow(szAppName, NULL);
+
+    if (!hWnd)
+        return;
+
+    if (IsIconic(hWnd))
+        ShowWindow(hWnd, SW_RESTORE);
+    BringWindowToTop(hWnd);
+    SetActiveWindow(hWnd);
+}
+
+BOOL RegisterMainWindowClass(HINSTANCE hInstance)
+{
+    WNDCLASS wc;
+
+    wc.style         = 0;
+    wc.lpfnWndProc   = WndProc;
+    wc.cbClsExtra    = 0;
+    wc.cbWndExtra    = 0;
+    wc.hInstance     = hInstance;
+    wc.hIcon         = LoadIcon(hInstance, MAKEINTRESOURCE(IDI_MAIN));
+    wc.hCursor       = LoadCursor(NULL, IDC_ARROW);
+    wc.hbrBackground = (HBRUSH)(COLOR_WINDOW + 1);
+    wc.lpszMenuName  = NULL;
+    wc.lpszClassName = szAppName;
+
+    return RegisterClass(&wc);
+}
+
+HWND CreateMainWindow(HINSTANCE hInstance)
+{
+    RECT winRc;
+
+    /* Outer size for a CLIENT_W x CLIENT_H client area, including caption and frame. */
+    SetRect(&winRc, 0, 0, CLIENT_W, CLIENT_H);
+    AdjustWindowRect(&winRc, WND_STYLE, FALSE);
+
+    return CreateWindow(szAppName,
+                        g_szWindowTitle,
+                        WND_STYLE,
+                        CW_USEDEFAULT, CW_USEDEFAULT,
+                        winRc.right - winRc.left, winRc.bottom - winRc.top,
+                        NULL, NULL, hInstance, NULL);
+}

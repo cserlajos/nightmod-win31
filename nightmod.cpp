@@ -1,0 +1,34 @@
+#include "nightmod.h"
+
+int PASCAL WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance,
+                   LPSTR lpszCmdLine, int nCmdShow)
+{
+    HWND hWnd;
+    MSG msg;
+
+    (void)lpszCmdLine;
+
+    if (hPrevInstance)
+    {
+        ActivateMainWindow();
+        return 0;
+    }
+
+    if (!RegisterMainWindowClass(hInstance))
+        return 0;
+
+    hWnd = CreateMainWindow(hInstance);
+    if (!hWnd)
+        return 0;
+
+    ShowWindow(hWnd, nCmdShow == SW_HIDE ? SW_HIDE : SW_SHOWMINNOACTIVE);
+    UpdateWindow(hWnd);
+
+    while (GetMessage(&msg, NULL, 0, 0))
+    {
+        TranslateMessage(&msg);
+        DispatchMessage(&msg);
+    }
+
+    return (int)msg.wParam;
+}

@@ -1,0 +1,6 @@
+#include <windows.h>
+#include "resource.h"
+
+IDI_MAIN  ICON "MAIN.ICO"
+IDI_NIGHT ICON "NIGHT.ICO"
+IDI_DAY   ICON "DAY.ICO"
