@@ -1,2 +1,12 @@
 .DS_Store
 BIN/
+*.bak
+*.BAK
+*.DSK
+*.dsk
+*.OBR
+*.obr
+*.obj
+*.OBJ
+*.EXE
+*.exe
