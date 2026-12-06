@@ -1,4 +1,4 @@
-#include "nightmod.h"
+#include "src\nightmod.h"
 #include <dos.h>
 
 char g_szStartText[96]   = "Night start: --:--";

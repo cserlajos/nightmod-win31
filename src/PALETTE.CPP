@@ -1,4 +1,4 @@
-#include "nightmod.h"
+#include "src\nightmod.h"
 #include <stdlib.h>
 #include <string.h>
 

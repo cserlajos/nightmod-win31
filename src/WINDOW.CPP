@@ -1,4 +1,4 @@
-#include "nightmod.h"
+#include "src\nightmod.h"
 
 #define CLIENT_W        300
 #define CLIENT_H        72

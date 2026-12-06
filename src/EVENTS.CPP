@@ -1,4 +1,4 @@
-#include "nightmod.h"
+#include "src\nightmod.h"
 
 #define ICON_SIZE       32
 #define ID_TIMER        1

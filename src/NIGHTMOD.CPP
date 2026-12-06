@@ -1,4 +1,4 @@
-#include "nightmod.h"
+#include "src\nightmod.h"
 
 int PASCAL WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance,
                    LPSTR lpszCmdLine, int nCmdShow)

@@ -3,7 +3,7 @@
 
 #define STRICT
 #include <windows.h>
-#include "resource.h"
+#include "src\resource.h"
 
 
 extern char g_szWindowTitle[64];
