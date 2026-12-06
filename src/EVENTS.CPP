@@ -31,8 +31,7 @@ void OnPaint(HWND hWnd)
 /* Returns -1 to abort window creation. */
 LRESULT OnCreate(HWND hWnd)
 {
-    EnsureNightIniExists();
-    LoadI18nLabels(hWnd);
+    LoadConfig(hWnd);
     if (!ValidateNightScheme(hWnd))
         return -1;
 

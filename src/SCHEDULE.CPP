@@ -12,39 +12,44 @@ static BOOL IsNightHour(int hour, int startHr, int endHr)
     return (hour >= startHr || hour < endHr);
 }
 
-void ApplyScheduleColor(HWND hWnd)
+static void GetCurrentSchedule(int *lpStartHr, int *lpEndHr)
 {
-    struct dostime_t dt;
     struct dosdate_t dd;
     int monthIdx;
-    int startHr;
-    int endHr;
-    int wantNight;
-    int wantMode;
 
-    EnsureNightIniExists();
-    LoadI18nLabels(hWnd);
-
-    _dos_gettime(&dt);
     _dos_getdate(&dd);
-
     monthIdx = (int)dd.month - 1;
     if (monthIdx < 0 || monthIdx > 11)
         monthIdx = 0;
 
-    GetMonthScheduleFromIni(monthIdx, &startHr, &endHr);
+    GetMonthSchedule(monthIdx, lpStartHr, lpEndHr);
+}
+
+static int IsNightNow(int startHr, int endHr)
+{
+    struct dostime_t dt;
+
+    _dos_gettime(&dt);
+    return IsNightHour((int)dt.hour, startHr, endHr) ? 1 : 0;
+}
+
+void ApplyScheduleColor(HWND hWnd)
+{
+    int startHr;
+    int endHr;
+    int wantMode;
+
+    GetCurrentSchedule(&startHr, &endHr);
+    wantMode = IsNightNow(startHr, endHr);
+
+    if (wantMode != g_iCurrentMode)
+    {
+        ApplyPalette(wantMode ? TRUE : FALSE);
+        SetModeIcon(hWnd, wantMode);
+        g_iCurrentMode = wantMode;
+    }
 
     wsprintf(g_szStartText, "%s %02d:00", g_szStartPrefix, startHr);
     wsprintf(g_szEndText,   "%s %02d:00", g_szEndPrefix, endHr);
     InvalidateRect(hWnd, NULL, TRUE);
-
-    wantNight = IsNightHour((int)dt.hour, startHr, endHr);
-    wantMode = wantNight ? 1 : 0;
-
-    if (wantMode == g_iCurrentMode)
-        return;
-
-    ApplyPalette(wantNight ? TRUE : FALSE);
-    SetModeIcon(hWnd, wantNight);
-    g_iCurrentMode = wantMode;
 }

@@ -44,6 +44,8 @@ char g_szEndPrefix[64]     = DEF_END_LABEL;
 char g_szUndefinedMsg[256] = DEF_UNDEF_MSG;
 char g_szNightIni[144]     = "";
 
+static MONTHSCHEDULE g_CachedSchedule[12];
+
 static void InitNightIniPath(void)
 {
     char szWinDir[128];
@@ -133,7 +135,7 @@ void LoadI18nLabels(HWND hWnd)
     }
 }
 
-void GetMonthScheduleFromIni(int monthIdx, int *lpStartHr, int *lpEndHr)
+static void ReadMonthScheduleFromIni(int monthIdx, int *lpStartHr, int *lpEndHr)
 {
     char szDefault[16];
     char szBuf[32];
@@ -161,4 +163,21 @@ void GetMonthScheduleFromIni(int monthIdx, int *lpStartHr, int *lpEndHr)
 
     *lpStartHr = sHr;
     *lpEndHr   = eHr;
+}
+
+void LoadConfig(HWND hWnd)
+{
+    int m;
+
+    EnsureNightIniExists();
+    LoadI18nLabels(hWnd);
+
+    for (m = 0; m < 12; m++)
+        ReadMonthScheduleFromIni(m, &g_CachedSchedule[m].startHr, &g_CachedSchedule[m].endHr);
+}
+
+void GetMonthSchedule(int monthIdx, int *lpStartHr, int *lpEndHr)
+{
+    *lpStartHr = g_CachedSchedule[monthIdx].startHr;
+    *lpEndHr   = g_CachedSchedule[monthIdx].endHr;
 }

@@ -13,7 +13,8 @@ extern char g_szUndefinedMsg[256];
 extern char g_szNightIni[144];
 void EnsureNightIniExists(void);
 void LoadI18nLabels(HWND hWnd);
-void GetMonthScheduleFromIni(int monthIdx, int *lpStartHr, int *lpEndHr);
+void LoadConfig(HWND hWnd);
+void GetMonthSchedule(int monthIdx, int *lpStartHr, int *lpEndHr);
 
 BOOL ValidateNightScheme(HWND hWnd);
 void ApplyPalette(BOOL bNight);
