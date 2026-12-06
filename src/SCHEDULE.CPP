@@ -1,9 +1,9 @@
 #include "src\nightmod.h"
 #include <dos.h>
 
-char g_szStartText[96]   = "Night start: --:--";
-char g_szEndText[96]     = "Night end:   --:--";
-static int  g_iCurrentMode      = -1; /* -1 = unknown, 0 = day, 1 = night */
+char g_szStartText[96]         = "Night start: --:--";
+char g_szEndText[96]           = "Night end:   --:--";
+static int g_iCurrentMode      = -1; /* -1 = unknown, 0 = day, 1 = night */
 
 static BOOL IsNightHour(int hour, int startHr, int endHr)
 {
