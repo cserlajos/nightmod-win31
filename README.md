@@ -1,4 +1,4 @@
-# Night Mode - Color Scheduler for Windows 3.1x ![App icon](main.ico)
+# Night Mode - Color Scheduler for Windows 3.1x ![App icon](res/MAIN.ICO)
 
  Night Mode is a small Windows 3.1 utility that switches your color scheme automatically between day and night, based on a monthly schedule.
 
