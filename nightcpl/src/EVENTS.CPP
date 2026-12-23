@@ -48,8 +48,8 @@ void OnInitDialog(HWND hDlg)
     char szTitle[LABEL_SIZE];
     int m;
 
-    AddMissingLabels();
-    LoadLabel(LBL_TITLE, szTitle, sizeof(szTitle));
+    NlEnsureIniComplete();
+    NlLoadLabel(LBL_TITLE, szTitle, sizeof(szTitle));
     SetWindowText(hDlg, szTitle);
     SetDlgItemLabel(hDlg, IDC_SCHEMEGROUP, LBL_SCHEMEGROUP);
     SetDlgItemLabel(hDlg, IDC_SCHEMEHINT, LBL_SCHEMEHINT);

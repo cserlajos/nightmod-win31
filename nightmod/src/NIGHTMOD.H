@@ -4,14 +4,13 @@
 #define STRICT
 #include <windows.h>
 #include "src\resource.h"
-
-#define CONFIG_CHANGED_MSG  "NightModeConfigChanged"
+#include "..\nightlib\src\nightlib.h"
 
 extern char g_szWindowTitle[64];
 extern char g_szStartPrefix[64];
 extern char g_szEndPrefix[64];
 extern char g_szUndefinedMsg[256];
-extern char g_szNightIni[144];
+extern char g_szNightIni[NL_PATH_SIZE];
 void EnsureNightIniExists(void);
 void LoadI18nLabels(HWND hWnd);
 void LoadConfig(HWND hWnd);

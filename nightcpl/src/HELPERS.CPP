@@ -26,7 +26,7 @@ void SetDlgItemLabel(HWND hDlg, int nId, int nLabel)
 {
     char szLabel[LABEL_SIZE];
 
-    LoadLabel(nLabel, szLabel, sizeof(szLabel));
+    NlLoadLabel(nLabel, szLabel, sizeof(szLabel));
     SetDlgItemText(hDlg, nId, szLabel);
 }
 
@@ -52,14 +52,14 @@ void ShowError(HWND hDlg, int nId, int nMsgLabel, int monthIdx)
     char szMsg[LABEL_SIZE];
     char szText[2 * LABEL_SIZE + 4];
 
-    LoadLabel(LBL_TITLE, szTitle, sizeof(szTitle));
-    LoadLabel(nMsgLabel, szMsg, sizeof(szMsg));
+    NlLoadLabel(LBL_TITLE, szTitle, sizeof(szTitle));
+    NlLoadLabel(nMsgLabel, szMsg, sizeof(szMsg));
 
     if (monthIdx >= 0)
     {
         char szMonth[LABEL_SIZE];
 
-        LoadLabel(LBL_MONTH + monthIdx, szMonth, sizeof(szMonth));
+        NlLoadLabel(LBL_MONTH + monthIdx, szMonth, sizeof(szMonth));
         wsprintf(szText, "%s: %s", szMonth, szMsg);
     }
     else

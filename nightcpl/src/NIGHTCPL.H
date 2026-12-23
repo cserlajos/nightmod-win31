@@ -5,32 +5,10 @@
 #include <windows.h>
 #include <cpl.h>
 #include "src\resource.h"
+#include "..\nightlib\src\nightlib.h"
 
 #define SCHEME_NAME_SIZE    33      /* Control Panel allows 32 characters */
 #define LABEL_SIZE          128
-
-/* Both must match the Night Mode Scheduler application. */
-#define SCHEDULER_CLASS     "NightMode31"
-#define CONFIG_CHANGED_MSG  "NightModeConfigChanged"
-
-enum {
-    LBL_TITLE,
-    LBL_DESCRIPTION,
-    LBL_SCHEMEGROUP,
-    LBL_SCHEDULEGROUP,
-    LBL_STARTHEADER,
-    LBL_ENDHEADER,
-    LBL_OK,
-    LBL_CANCEL,
-    LBL_NOSCHEME,
-    LBL_BADHOUR,
-    LBL_SAMEHOURS,
-    LBL_SAVEFAILED,
-    LBL_SCHEMEHINT,
-    LBL_SCHEDULEHINT,
-    LBL_MONTH,                  /* 12 consecutive entries, January first */
-    LBL_COUNT = LBL_MONTH + 12
-};
 
 typedef struct tagSettings {
     char szScheme[SCHEME_NAME_SIZE];
@@ -38,8 +16,6 @@ typedef struct tagSettings {
     int endHr[12];
 } SETTINGS;
 
-void AddMissingLabels(void);
-void LoadLabel(int nLabel, char *lpszBuf, int cbBuf);
 void LoadSettings(SETTINGS *lpSettings);
 BOOL SaveSettings(const SETTINGS *lpSettings);
 void NotifyScheduler(void);

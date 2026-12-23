@@ -4,7 +4,7 @@
 #define CLIENT_H        72
 #define WND_STYLE       (WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX | WS_MINIMIZE)
 
-static char szAppName[] = "NightMode31";
+static char szAppName[] = SCHEDULER_CLASS;
 static UINT g_uConfigChangedMsg;
 
 void SetModeIcon(HWND hWnd, BOOL bNight)

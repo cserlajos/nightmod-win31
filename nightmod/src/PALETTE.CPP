@@ -31,7 +31,7 @@ static SYSCOLORMAP g_ColorMap[MAX_SYS_COLORS] = {
     { COLOR_HIGHLIGHT,           "Hilight" },
     { COLOR_HIGHLIGHTTEXT,       "HilightText" },
     { COLOR_INACTIVECAPTIONTEXT, "InactiveTitleText" },
-    { COLOR_BTNHIGHLIGHT,        "ButtonHilite" }
+    { COLOR_BTNHIGHLIGHT,        "ButtonHilight" }
 };
 
 static COLORREF ParseRgbString(const char *lpszRgb, COLORREF crFallback)

@@ -8,8 +8,8 @@ static void FillAppletInfo(LPNEWCPLINFO lpInfo)
     memset(lpInfo, 0, sizeof(NEWCPLINFO));
     lpInfo->dwSize = sizeof(NEWCPLINFO);
     lpInfo->hIcon  = LoadIcon(g_hInstance, MAKEINTRESOURCE(IDI_MAIN));
-    LoadLabel(LBL_TITLE, lpInfo->szName, sizeof(lpInfo->szName));
-    LoadLabel(LBL_DESCRIPTION, lpInfo->szInfo, sizeof(lpInfo->szInfo));
+    NlLoadLabel(LBL_TITLE, lpInfo->szName, sizeof(lpInfo->szName));
+    NlLoadLabel(LBL_DESCRIPTION, lpInfo->szInfo, sizeof(lpInfo->szInfo));
 }
 
 extern "C" int FAR PASCAL LibMain(HINSTANCE hInstance, WORD wDataSeg,
