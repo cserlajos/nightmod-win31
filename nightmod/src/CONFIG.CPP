@@ -10,7 +10,7 @@
 #define DEF_NIGHT_SCHEME_256_VALUE "000000,A4A0A0,A4A0A0,000000,A4A0A0,000000,800000,828282,FFFFFF,C0C0C0,C0C0C0,000000,C0C0C0,C0C0C0,000000,000000,C0C0C0,800000,FFFFFF,C0C0C0,FFFFFF"
 #define DEF_START_LABEL            "Night start:"
 #define DEF_END_LABEL              "Night end:"
-#define DEF_UNDEF_MSG              "The current night scheme is undefined. Check available schemes in Control Panel, and update the setting in nightmod.ini. Relaunch afterwards."
+#define DEF_UNDEF_MSG              "The current night scheme is undefined. Check available schemes in Control Panel, and select one. Relaunch afterwards."
 
 typedef struct tagMonthSchedule {
     int startHr;
