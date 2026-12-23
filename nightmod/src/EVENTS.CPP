@@ -4,6 +4,8 @@
 #define ID_TIMER        1
 #define TIMER_MS        60000U  /* 60 seconds (fits in 16-bit UINT) */
 
+static BOOL g_bStarted = FALSE;
+
 void OnPaint(HWND hWnd)
 {
     PAINTSTRUCT ps;
@@ -38,7 +40,18 @@ LRESULT OnCreate(HWND hWnd)
     ApplyScheduleColor(hWnd);
     if (!SetTimer(hWnd, ID_TIMER, TIMER_MS, NULL))
         return -1;
+    g_bStarted = TRUE;
     return 0;
+}
+
+void OnConfigChanged(HWND hWnd)
+{
+    /* Can arrive while the startup error box is open; applying colors then would strand them. */
+    if (!g_bStarted)
+        return;
+
+    LoadConfig(hWnd);
+    ReapplyScheduleColor(hWnd);
 }
 
 void OnTimer(HWND hWnd, WPARAM wParam)

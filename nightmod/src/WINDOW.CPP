@@ -5,6 +5,7 @@
 #define WND_STYLE       (WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX | WS_MINIMIZE)
 
 static char szAppName[] = "NightMode31";
+static UINT g_uConfigChangedMsg;
 
 void SetModeIcon(HWND hWnd, BOOL bNight)
 {
@@ -16,6 +17,12 @@ void SetModeIcon(HWND hWnd, BOOL bNight)
 
 LRESULT CALLBACK _export WndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam)
 {
+    if (g_uConfigChangedMsg && msg == g_uConfigChangedMsg)
+    {
+        OnConfigChanged(hWnd);
+        return 0;
+    }
+
     switch (msg)
     {
     case WM_CREATE:
@@ -56,6 +63,8 @@ void ActivateMainWindow(void)
 BOOL RegisterMainWindowClass(HINSTANCE hInstance)
 {
     WNDCLASS wc;
+
+    g_uConfigChangedMsg = RegisterWindowMessage(CONFIG_CHANGED_MSG);
 
     wc.style         = 0;
     wc.lpfnWndProc   = WndProc;

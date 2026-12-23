@@ -240,3 +240,12 @@ BOOL SaveSettings(const SETTINGS *lpSettings)
 
     return TRUE;
 }
+
+void NotifyScheduler(void)
+{
+    HWND hWnd = FindWindow(SCHEDULER_CLASS, NULL);
+    UINT msg = RegisterWindowMessage(CONFIG_CHANGED_MSG);
+
+    if (hWnd && msg)
+        PostMessage(hWnd, msg, 0, 0L);
+}

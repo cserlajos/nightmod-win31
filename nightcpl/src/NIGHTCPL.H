@@ -9,6 +9,10 @@
 #define SCHEME_NAME_SIZE    33      /* Control Panel allows 32 characters */
 #define LABEL_SIZE          128
 
+/* Both must match the Night Mode Scheduler application. */
+#define SCHEDULER_CLASS     "NightMode31"
+#define CONFIG_CHANGED_MSG  "NightModeConfigChanged"
+
 enum {
     LBL_TITLE,
     LBL_DESCRIPTION,
@@ -38,6 +42,7 @@ void AddMissingLabels(void);
 void LoadLabel(int nLabel, char *lpszBuf, int cbBuf);
 void LoadSettings(SETTINGS *lpSettings);
 BOOL SaveSettings(const SETTINGS *lpSettings);
+void NotifyScheduler(void);
 HGLOBAL LoadSchemeNames(void);
 
 void ShowSettingsDialog(HINSTANCE hInstance, HWND hWndParent);

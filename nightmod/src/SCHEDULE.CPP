@@ -53,3 +53,9 @@ void ApplyScheduleColor(HWND hWnd)
     wsprintf(g_szEndText,   "%s %02d:00", g_szEndPrefix, endHr);
     InvalidateRect(hWnd, NULL, TRUE);
 }
+
+void ReapplyScheduleColor(HWND hWnd)
+{
+    g_iCurrentMode = -1;
+    ApplyScheduleColor(hWnd);
+}

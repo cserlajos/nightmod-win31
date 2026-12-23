@@ -38,6 +38,7 @@ static BOOL OnOk(HWND hDlg)
         return FALSE;
     }
 
+    NotifyScheduler();
     return TRUE;
 }
 

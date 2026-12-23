@@ -7,7 +7,7 @@ it saves your day colors and applies your night scheme. When day returns, it res
 
 ## Components
 
-- **Night Mode** (`nightmod\`): the scheduler application described in this document.
+- **Night Mode Scheduler** (`nightmod\`): the scheduler application described in this document.
 - **Control Panel applet** (`nightcpl\`): a settings panel that edits the `NIGHTMOD.INI` file used by Night Mode.
 - `docs\`: documentation images.
 
@@ -48,7 +48,7 @@ Copy the built `NIGHTCPL.DLL` to the Windows `SYSTEM` directory as `NIGHTCPL.CPL
 
 ## Configuration
 
-The scheduler settings are changed from the Control Panel applet. Restart Night Mode for saved changes to take effect.
+The scheduler settings are changed from the Control Panel applet. Pressing OK notifies a running Scheduler, which reloads its settings and immediately switches to day or night colors as the new schedule requires. At night it also applies the selected night scheme again. Restart the Scheduler after editing `NIGHTMOD.INI` by hand.
 
 ### Control Panel applet
 
