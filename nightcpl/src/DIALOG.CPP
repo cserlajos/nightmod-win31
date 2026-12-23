@@ -1,0 +1,81 @@
+#include "src\nightcpl.h"
+
+/* All hour fields are edit controls, so they share one original window procedure. */
+static WNDPROC g_lpfnEditProc;
+
+/* Windows 3.1 has no numeric edit style: undo any input which doesn't leave an hour or an empty field. */
+LRESULT CALLBACK _export HourEditProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam)
+{
+    char szOld[8];
+    DWORD dwSel;
+    LRESULT lResult;
+    int hour;
+
+    if (msg != WM_CHAR && msg != WM_PASTE && msg != WM_UNDO && msg != EM_UNDO)
+        return CallWindowProc(g_lpfnEditProc, hWnd, msg, wParam, lParam);
+
+    GetWindowText(hWnd, szOld, sizeof(szOld));
+    dwSel = (DWORD)SendMessage(hWnd, EM_GETSEL, 0, 0L);
+    lResult = CallWindowProc(g_lpfnEditProc, hWnd, msg, wParam, lParam);
+
+    if (GetWindowTextLength(hWnd) > 0
+        && !GetHour(GetParent(hWnd), GetDlgCtrlID(hWnd), &hour))
+    {
+        SetWindowText(hWnd, szOld);
+        SendMessage(hWnd, EM_SETSEL, 0, (LPARAM)dwSel);
+        MessageBeep(0);
+    }
+    return lResult;
+}
+
+void InitHourField(HWND hDlg, int nId, int hour)
+{
+    HWND hEdit = GetDlgItem(hDlg, nId);
+    RECT rc;
+    POINT pt;
+
+    /*
+     * Dialog units round differently from column to column, so place the arrows in pixels:
+     * their left border lies on the right border of the field, giving a single line.
+     */
+    GetWindowRect(hEdit, &rc);
+    pt.x = rc.right - 1;
+    pt.y = rc.top;
+    ScreenToClient(hDlg, &pt);
+    SetWindowPos(GetDlgItem(hDlg, nId + IDC_SPIN_OFFSET), NULL, pt.x, pt.y, 0, 0,
+                 SWP_NOSIZE | SWP_NOZORDER);
+
+    SendMessage(hEdit, EM_LIMITTEXT, 2, 0L);
+    SetDlgItemInt(hDlg, nId, hour, FALSE);
+    g_lpfnEditProc = (WNDPROC)SetWindowLong(hEdit, GWL_WNDPROC,
+                                            (LONG)(FARPROC)HourEditProc);
+}
+
+BOOL CALLBACK _export SettingsDlgProc(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam)
+{
+    switch (msg)
+    {
+    case WM_INITDIALOG:
+        OnInitDialog(hDlg);
+        return TRUE;
+
+    case WM_VSCROLL:
+        OnVScroll(hDlg, wParam, lParam);
+        return TRUE;
+
+    case WM_COMMAND:
+        return OnCommand(hDlg, wParam);
+    }
+    return FALSE;
+}
+
+void ShowSettingsDialog(HINSTANCE hInstance, HWND hWndParent)
+{
+    /* Windows 3.1 keeps a DLL's window classes after unloading it, so unregister explicitly. */
+    if (!RegisterSpinClass(hInstance))
+        return;
+
+    DialogBox(hInstance, MAKEINTRESOURCE(IDD_SETTINGS), hWndParent,
+              (DLGPROC)SettingsDlgProc);
+    UnregisterClass(SPIN_CLASS, hInstance);
+}

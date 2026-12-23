@@ -1,0 +1,50 @@
+#include "src\nightcpl.h"
+#include <string.h>
+
+static HINSTANCE g_hInstance;
+
+static void FillAppletInfo(LPNEWCPLINFO lpInfo)
+{
+    memset(lpInfo, 0, sizeof(NEWCPLINFO));
+    lpInfo->dwSize = sizeof(NEWCPLINFO);
+    lpInfo->hIcon  = LoadIcon(g_hInstance, MAKEINTRESOURCE(IDI_MAIN));
+    LoadLabel(LBL_TITLE, lpInfo->szName, sizeof(lpInfo->szName));
+    LoadLabel(LBL_DESCRIPTION, lpInfo->szInfo, sizeof(lpInfo->szInfo));
+}
+
+extern "C" int FAR PASCAL LibMain(HINSTANCE hInstance, WORD wDataSeg,
+                                  WORD cbHeapSize, LPSTR lpszCmdLine)
+{
+    (void)wDataSeg;
+    (void)lpszCmdLine;
+
+    g_hInstance = hInstance;
+    if (cbHeapSize > 0)
+        UnlockData(0);
+    return 1;
+}
+
+extern "C" LONG CALLBACK _export CPlApplet(HWND hWndCPl, UINT msg,
+                                           LPARAM lParam1, LPARAM lParam2)
+{
+    (void)lParam1;
+
+    switch (msg)
+    {
+    case CPL_INIT:
+        return TRUE;
+
+    case CPL_GETCOUNT:
+        return 1;
+
+    /* CPL_INQUIRE is left unhandled: it only takes fixed string resources, which can't be translated. */
+    case CPL_NEWINQUIRE:
+        FillAppletInfo((LPNEWCPLINFO)lParam2);
+        return 0;
+
+    case CPL_DBLCLK:
+        ShowSettingsDialog(g_hInstance, hWndCPl);
+        return 0;
+    }
+    return 0;
+}

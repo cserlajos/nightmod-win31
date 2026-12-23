@@ -1,0 +1,71 @@
+#include "src\nightcpl.h"
+
+/* Reads an hour field. Fails unless it holds a number from 0 to 23. */
+BOOL GetHour(HWND hDlg, int nId, int *lpHour)
+{
+    BOOL bNumber;
+    UINT hour = GetDlgItemInt(hDlg, nId, &bNumber, FALSE);
+
+    if (!bNumber || hour > 23)
+        return FALSE;
+
+    *lpHour = (int)hour;
+    return TRUE;
+}
+
+void FocusField(HWND hDlg, int nId)
+{
+    HWND hEdit = GetDlgItem(hDlg, nId);
+
+    SendMessage(hDlg, WM_NEXTDLGCTL, (WPARAM)hEdit, 1L);
+    SendMessage(hEdit, EM_SETSEL, 0, MAKELPARAM(0, 32767));
+}
+
+void SetDlgItemLabel(HWND hDlg, int nId, int nLabel)
+{
+    char szLabel[LABEL_SIZE];
+
+    LoadLabel(nLabel, szLabel, sizeof(szLabel));
+    SetDlgItemText(hDlg, nId, szLabel);
+}
+
+/* Keeps the whole dialog visible regardless of where Control Panel is. */
+void CenterOnScreen(HWND hDlg)
+{
+    RECT rc;
+    int x;
+    int y;
+
+    GetWindowRect(hDlg, &rc);
+    x = (GetSystemMetrics(SM_CXSCREEN) - (rc.right - rc.left)) / 2;
+    y = (GetSystemMetrics(SM_CYSCREEN) - (rc.bottom - rc.top)) / 2;
+    if (x < 0) x = 0;
+    if (y < 0) y = 0;
+    SetWindowPos(hDlg, NULL, x, y, 0, 0, SWP_NOSIZE | SWP_NOZORDER);
+}
+
+/* Shows a message, prefixed by the month unless monthIdx is -1, then focuses the field. */
+void ShowError(HWND hDlg, int nId, int nMsgLabel, int monthIdx)
+{
+    char szTitle[LABEL_SIZE];
+    char szMsg[LABEL_SIZE];
+    char szText[2 * LABEL_SIZE + 4];
+
+    LoadLabel(LBL_TITLE, szTitle, sizeof(szTitle));
+    LoadLabel(nMsgLabel, szMsg, sizeof(szMsg));
+
+    if (monthIdx >= 0)
+    {
+        char szMonth[LABEL_SIZE];
+
+        LoadLabel(LBL_MONTH + monthIdx, szMonth, sizeof(szMonth));
+        wsprintf(szText, "%s: %s", szMonth, szMsg);
+    }
+    else
+    {
+        lstrcpyn(szText, szMsg, sizeof(szText));
+    }
+
+    MessageBox(hDlg, szText, szTitle, MB_OK | MB_ICONEXCLAMATION);
+    FocusField(hDlg, nId);
+}

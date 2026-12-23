@@ -1,0 +1,103 @@
+#include <windows.h>
+#include "..\src\resource.h"
+
+IDI_MAIN ICON "MAIN.ICO"
+
+/*
+ * Captions are placeholders: the dialog sets the (translatable) labels at run time.
+ * The scheme hint has room for one line, the schedule hint for two.
+ */
+IDD_SETTINGS DIALOG 20, 20, 236, 267
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Color Scheduler"
+FONT 8, "MS Sans Serif"
+BEGIN
+    GROUPBOX    "Night Scheme", IDC_SCHEMEGROUP,     6,   3, 168,  43
+    EDITTEXT    IDC_SCHEMENAME,                     14,  16, 152,  12, ES_AUTOHSCROLL
+    LTEXT       "Use the Color settings to edit the scheme.",
+                IDC_SCHEMEHINT,                     14,  33, 152,   8
+
+    GROUPBOX    "Schedule",     IDC_SCHEDULEGROUP,   6,  49, 168, 214
+    LTEXT       "Set the night start and end for each month in a 24 hr format.",
+                IDC_SCHEDULEHINT,                   14,  62, 152,  16
+    CTEXT       "Start",        IDC_STARTHEADER,    82,  83,  40,   9
+    CTEXT       "End",          IDC_ENDHEADER,     130,  83,  40,   9
+
+    LTEXT       "January",      IDC_MONTH_BASE+0,   14,  95,  66,   9
+    EDITTEXT    IDC_START_BASE+0,                   88,  93,  22,  12
+    CONTROL     "", IDC_START_BASE+IDC_SPIN_OFFSET+0, "NightSpin", WS_CHILD | WS_VISIBLE, 110,  93, 10, 12
+    EDITTEXT    IDC_END_BASE+0,                    136,  93,  22,  12
+    CONTROL     "", IDC_END_BASE+IDC_SPIN_OFFSET+0,   "NightSpin", WS_CHILD | WS_VISIBLE, 158,  93, 10, 12
+
+    LTEXT       "February",     IDC_MONTH_BASE+1,   14, 109,  66,   9
+    EDITTEXT    IDC_START_BASE+1,                   88, 107,  22,  12
+    CONTROL     "", IDC_START_BASE+IDC_SPIN_OFFSET+1, "NightSpin", WS_CHILD | WS_VISIBLE, 110, 107, 10, 12
+    EDITTEXT    IDC_END_BASE+1,                    136, 107,  22,  12
+    CONTROL     "", IDC_END_BASE+IDC_SPIN_OFFSET+1,   "NightSpin", WS_CHILD | WS_VISIBLE, 158, 107, 10, 12
+
+    LTEXT       "March",        IDC_MONTH_BASE+2,   14, 123,  66,   9
+    EDITTEXT    IDC_START_BASE+2,                   88, 121,  22,  12
+    CONTROL     "", IDC_START_BASE+IDC_SPIN_OFFSET+2, "NightSpin", WS_CHILD | WS_VISIBLE, 110, 121, 10, 12
+    EDITTEXT    IDC_END_BASE+2,                    136, 121,  22,  12
+    CONTROL     "", IDC_END_BASE+IDC_SPIN_OFFSET+2,   "NightSpin", WS_CHILD | WS_VISIBLE, 158, 121, 10, 12
+
+    LTEXT       "April",        IDC_MONTH_BASE+3,   14, 137,  66,   9
+    EDITTEXT    IDC_START_BASE+3,                   88, 135,  22,  12
+    CONTROL     "", IDC_START_BASE+IDC_SPIN_OFFSET+3, "NightSpin", WS_CHILD | WS_VISIBLE, 110, 135, 10, 12
+    EDITTEXT    IDC_END_BASE+3,                    136, 135,  22,  12
+    CONTROL     "", IDC_END_BASE+IDC_SPIN_OFFSET+3,   "NightSpin", WS_CHILD | WS_VISIBLE, 158, 135, 10, 12
+
+    LTEXT       "May",          IDC_MONTH_BASE+4,   14, 151,  66,   9
+    EDITTEXT    IDC_START_BASE+4,                   88, 149,  22,  12
+    CONTROL     "", IDC_START_BASE+IDC_SPIN_OFFSET+4, "NightSpin", WS_CHILD | WS_VISIBLE, 110, 149, 10, 12
+    EDITTEXT    IDC_END_BASE+4,                    136, 149,  22,  12
+    CONTROL     "", IDC_END_BASE+IDC_SPIN_OFFSET+4,   "NightSpin", WS_CHILD | WS_VISIBLE, 158, 149, 10, 12
+
+    LTEXT       "June",         IDC_MONTH_BASE+5,   14, 165,  66,   9
+    EDITTEXT    IDC_START_BASE+5,                   88, 163,  22,  12
+    CONTROL     "", IDC_START_BASE+IDC_SPIN_OFFSET+5, "NightSpin", WS_CHILD | WS_VISIBLE, 110, 163, 10, 12
+    EDITTEXT    IDC_END_BASE+5,                    136, 163,  22,  12
+    CONTROL     "", IDC_END_BASE+IDC_SPIN_OFFSET+5,   "NightSpin", WS_CHILD | WS_VISIBLE, 158, 163, 10, 12
+
+    LTEXT       "July",         IDC_MONTH_BASE+6,   14, 179,  66,   9
+    EDITTEXT    IDC_START_BASE+6,                   88, 177,  22,  12
+    CONTROL     "", IDC_START_BASE+IDC_SPIN_OFFSET+6, "NightSpin", WS_CHILD | WS_VISIBLE, 110, 177, 10, 12
+    EDITTEXT    IDC_END_BASE+6,                    136, 177,  22,  12
+    CONTROL     "", IDC_END_BASE+IDC_SPIN_OFFSET+6,   "NightSpin", WS_CHILD | WS_VISIBLE, 158, 177, 10, 12
+
+    LTEXT       "August",       IDC_MONTH_BASE+7,   14, 193,  66,   9
+    EDITTEXT    IDC_START_BASE+7,                   88, 191,  22,  12
+    CONTROL     "", IDC_START_BASE+IDC_SPIN_OFFSET+7, "NightSpin", WS_CHILD | WS_VISIBLE, 110, 191, 10, 12
+    EDITTEXT    IDC_END_BASE+7,                    136, 191,  22,  12
+    CONTROL     "", IDC_END_BASE+IDC_SPIN_OFFSET+7,   "NightSpin", WS_CHILD | WS_VISIBLE, 158, 191, 10, 12
+
+    LTEXT       "September",    IDC_MONTH_BASE+8,   14, 207,  66,   9
+    EDITTEXT    IDC_START_BASE+8,                   88, 205,  22,  12
+    CONTROL     "", IDC_START_BASE+IDC_SPIN_OFFSET+8, "NightSpin", WS_CHILD | WS_VISIBLE, 110, 205, 10, 12
+    EDITTEXT    IDC_END_BASE+8,                    136, 205,  22,  12
+    CONTROL     "", IDC_END_BASE+IDC_SPIN_OFFSET+8,   "NightSpin", WS_CHILD | WS_VISIBLE, 158, 205, 10, 12
+
+    LTEXT       "October",      IDC_MONTH_BASE+9,   14, 221,  66,   9
+    EDITTEXT    IDC_START_BASE+9,                   88, 219,  22,  12
+    CONTROL     "", IDC_START_BASE+IDC_SPIN_OFFSET+9, "NightSpin", WS_CHILD | WS_VISIBLE, 110, 219, 10, 12
+    EDITTEXT    IDC_END_BASE+9,                    136, 219,  22,  12
+    CONTROL     "", IDC_END_BASE+IDC_SPIN_OFFSET+9,   "NightSpin", WS_CHILD | WS_VISIBLE, 158, 219, 10, 12
+
+    LTEXT       "November",     IDC_MONTH_BASE+10,  14, 235,  66,   9
+    EDITTEXT    IDC_START_BASE+10,                  88, 233,  22,  12
+    CONTROL     "", IDC_START_BASE+IDC_SPIN_OFFSET+10, "NightSpin", WS_CHILD | WS_VISIBLE, 110, 233, 10, 12
+    EDITTEXT    IDC_END_BASE+10,                   136, 233,  22,  12
+    CONTROL     "", IDC_END_BASE+IDC_SPIN_OFFSET+10,   "NightSpin", WS_CHILD | WS_VISIBLE, 158, 233, 10, 12
+
+    LTEXT       "December",     IDC_MONTH_BASE+11,  14, 249,  66,   9
+    EDITTEXT    IDC_START_BASE+11,                  88, 247,  22,  12
+    CONTROL     "", IDC_START_BASE+IDC_SPIN_OFFSET+11, "NightSpin", WS_CHILD | WS_VISIBLE, 110, 247, 10, 12
+    EDITTEXT    IDC_END_BASE+11,                   136, 247,  22,  12
+    CONTROL     "", IDC_END_BASE+IDC_SPIN_OFFSET+11,   "NightSpin", WS_CHILD | WS_VISIBLE, 158, 247, 10, 12
+
+    DEFPUSHBUTTON "OK",         IDOK,              180,   7,  50,  14
+    PUSHBUTTON    "Cancel",     IDCANCEL,          180,  25,  50,  14
+
+    /* "#101" is IDI_MAIN. Centered right of the frames, as far from the bottom as from the side. */
+    ICON        "#101",         -1,                196, 224,  18,  20
+END
