@@ -6,7 +6,18 @@ int PASCAL WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance,
     HWND hWnd;
     MSG msg;
 
-    (void)lpszCmdLine;
+    while (*lpszCmdLine == ' ')
+        lpszCmdLine++;
+
+    if (lstrcmpi(lpszCmdLine, "/unregister") == 0)
+    {
+        UnregisterNightMode();
+        return 0;
+    }
+
+    /* Carries on to start the scheduler, so the installer can launch it in the same step. */
+    if (lstrcmpi(lpszCmdLine, "/register") == 0)
+        RegisterNightMode(hInstance);
 
     if (hPrevInstance)
     {

@@ -2,6 +2,8 @@
 .vscode/
 
 BIN/
+nightins/OUTPUT/
+nightins/Output/
 
 *.bak
 *.BAK

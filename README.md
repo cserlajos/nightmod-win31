@@ -10,6 +10,7 @@ it saves your day colors and applies your night scheme. When day returns, it res
 - **Night Mode Scheduler** (`nightmod\`): the scheduler application described in this document.
 - **Control Panel applet** (`nightcpl\`): a settings panel that edits the `NIGHTMOD.INI` file used by Night Mode.
 - **Shared library** (`nightlib\`): `NIGHTLIB.DLL`, used by both of the above. It handles `NIGHTMOD.INI`, the English label texts, the first-run setup and the built-in night schemes.
+- **Installer** (`nightins\`): the Inno Setup script which builds `SETUP.EXE`, and the `README.TXT` it installs.
 - `docs\`: documentation images.
 
 ## Features
@@ -72,7 +73,24 @@ The other two projects need no import library: their `.DEF` files list the funct
 - In `Options > Application...`, select `Windows DLL`.
 - In `Options > Compiler > Code generation...`, select the `Compact` memory model.
 
-### Installing
+### Installer (`nightins\`)
+
+The installer is built with the 16-bit edition of [Inno Setup 1.2.16](https://files.jrsoftware.org/is/1.2/). Build the three projects first, keeping the `nightins` folder next to the three module folders (as `C:\NIGHTINS` with the project paths above). Then open `nightins\NIGHTMOD.ISS` in the Inno Setup compiler and compile it. This creates `nightins\OUTPUT\SETUP.EXE`.
+
+## Installing
+
+Before installing over an existing copy, exit the scheduler and close Control Panel. Then run `SETUP.EXE`. It:
+
+- installs `NIGHTMOD.EXE` and `README.TXT` to the chosen directory (default `C:\NIGHTMOD`);
+- installs `NIGHTLIB.DLL` and `NIGHTCPL.CPL` to the Windows `SYSTEM` directory;
+- adds Night Mode to the `run=` line of `WIN.INI`, so that it starts with Windows, and starts it right away;
+- creates a Program Manager group with icons for the scheduler, the readme and the uninstaller.
+
+Uninstalling closes the scheduler, restores the day colors if the night colors are active, removes Night Mode from `run=`, and deletes the installed files and `NIGHTMOD.INI`. Close Control Panel first. The night schemes stay in `CONTROL.INI`.
+
+The installer and uninstaller change `run=` by running `NIGHTMOD.EXE /register` and `NIGHTMOD.EXE /unregister`. Other programs on the line are kept.
+
+### Manual installation
 
 Copy the built `NIGHTLIB.DLL` to the Windows `SYSTEM` directory. Both the scheduler and the applet need it. Before replacing it with a newer build, exit the scheduler and close Control Panel.
 

@@ -173,7 +173,8 @@ static BOOL LoadSchemeColorsFromControlIni(const char *lpszSchemeName,
 
 static void BroadcastColorUpdate(void)
 {
-    PostMessage(HWND_BROADCAST, WM_WININICHANGE, 0, (LPARAM)"colors");
+    /* Sent, not posted: the string has to outlive the delivery, and /unregister exits at once. */
+    SendMessage(HWND_BROADCAST, WM_WININICHANGE, 0, (LPARAM)"colors");
     PostMessage(HWND_BROADCAST, WM_SYSCOLORCHANGE, 0, 0L);
     InvalidateRect(NULL, NULL, TRUE);
 }
@@ -250,6 +251,14 @@ void ApplyPalette(BOOL bNight)
         WritePrivateProfileString("State", "Mode", "Day", g_szNightIni);
         BroadcastColorUpdate();
     }
+}
+
+/* For use without a window. Doesn't create NIGHTMOD.INI if there's none. */
+void RestoreDayColors(void)
+{
+    NlGetIniPath(g_szNightIni, sizeof(g_szNightIni));
+    if (IsAlreadyNightInIni())
+        ApplyPalette(FALSE);
 }
 
 BOOL ValidateNightScheme(HWND hWnd)

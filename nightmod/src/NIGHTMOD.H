@@ -18,6 +18,10 @@ void GetMonthSchedule(int monthIdx, int *lpStartHr, int *lpEndHr);
 
 BOOL ValidateNightScheme(HWND hWnd);
 void ApplyPalette(BOOL bNight);
+void RestoreDayColors(void);
+
+void RegisterNightMode(HINSTANCE hInstance);
+void UnregisterNightMode(void);
 
 LRESULT OnCreate(HWND hWnd);
 void OnTimer(HWND hWnd, WPARAM wParam);
