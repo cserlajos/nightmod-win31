@@ -11,6 +11,8 @@
 #define DEF_START_LABEL            "Night start:"
 #define DEF_END_LABEL              "Night end:"
 #define DEF_UNDEF_MSG              "The current night scheme is undefined. Check available schemes in Control Panel, and update the setting in nightmod.ini. Relaunch afterwards."
+#define SCHEME_LIST_FIRST_SIZE     1024
+#define SCHEME_LIST_MAX_SIZE       32767
 
 typedef struct tagLabel {
     const char *lpszKey;
@@ -30,7 +32,7 @@ static const LABEL g_Labels[LBL_COUNT] = {
     { "EndHeader",         "End" },
     { "OkButton",          "OK" },
     { "CancelButton",      "Cancel" },
-    { "NoSchemeMsg",       "Enter the night scheme name." },
+    { "NoSchemeMsg",       "Choose a night scheme." },
     { "InvalidHourMsg",    "Enter an hour from 0 to 23." },
     { "SameHoursMsg",      "The night start and end hours cannot be the same." },
     { "SaveFailedMsg",     "The settings could not be saved to nightmod.ini." },
@@ -144,6 +146,33 @@ void LoadLabel(int nLabel, char *lpszBuf, int cbBuf)
                             lpszBuf, cbBuf, g_szNightIni);
     if (!lpszBuf[0])
         lstrcpyn(lpszBuf, g_Labels[nLabel].lpszDefault, cbBuf);
+}
+
+/* Returns a double-NUL terminated list of scheme names, to be freed with GlobalFree, or NULL. */
+HGLOBAL LoadSchemeNames(void)
+{
+    long cbNames = SCHEME_LIST_FIRST_SIZE;
+
+    for (;;)
+    {
+        HGLOBAL hNames = GlobalAlloc(GHND, cbNames);
+        int len;
+
+        if (!hNames)
+            return NULL;
+
+        len = GetPrivateProfileString("color schemes", NULL, "", (LPSTR)GlobalLock(hNames),
+                                      (int)cbNames, "CONTROL.INI");
+        GlobalUnlock(hNames);
+
+        if (len < cbNames - 2 || cbNames == SCHEME_LIST_MAX_SIZE)
+            return hNames;
+
+        GlobalFree(hNames);
+        cbNames *= 2;
+        if (cbNames > SCHEME_LIST_MAX_SIZE)
+            cbNames = SCHEME_LIST_MAX_SIZE;
+    }
 }
 
 static void ReadMonthSchedule(int monthIdx, int *lpStartHr, int *lpEndHr)

@@ -6,7 +6,7 @@
 #include <cpl.h>
 #include "src\resource.h"
 
-#define SCHEME_NAME_SIZE    80
+#define SCHEME_NAME_SIZE    33      /* Control Panel allows 32 characters */
 #define LABEL_SIZE          128
 
 enum {
@@ -38,9 +38,11 @@ void AddMissingLabels(void);
 void LoadLabel(int nLabel, char *lpszBuf, int cbBuf);
 void LoadSettings(SETTINGS *lpSettings);
 BOOL SaveSettings(const SETTINGS *lpSettings);
+HGLOBAL LoadSchemeNames(void);
 
 void ShowSettingsDialog(HINSTANCE hInstance, HWND hWndParent);
 void InitHourField(HWND hDlg, int nId, int hour);
+void InitSchemeList(HWND hDlg, int nId, const char *lpszCurrent);
 
 /* HELPERS.CPP */
 BOOL GetHour(HWND hDlg, int nId, int *lpHour);

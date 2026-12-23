@@ -54,7 +54,7 @@ The scheduler settings are changed from the Control Panel applet. Restart Night 
 
 The applet appears in Control Panel and provides these settings:
 
-- Night scheme name.
+- Night scheme, chosen from a drop-down list of the color schemes in `CONTROL.INI`.
 - Night start and end hour (0..23) for each month, with up/down arrows.
 - Rejects a month whose start and end hours are the same.
 - All labels can be translated in `NIGHTMOD.INI`.
@@ -83,7 +83,7 @@ Opening the applet writes the English text for any of these keys that is missing
 | `EndHeader` | End |
 | `OkButton` | OK |
 | `CancelButton` | Cancel |
-| `NoSchemeMsg` | Enter the night scheme name. |
+| `NoSchemeMsg` | Choose a night scheme. |
 | `InvalidHourMsg` | Enter an hour from 0 to 23. |
 | `SameHoursMsg` | The night start and end hours cannot be the same. |
 | `SaveFailedMsg` | The settings could not be saved to nightmod.ini. |

@@ -1,5 +1,4 @@
 #include "src\nightcpl.h"
-#include <string.h>
 
 /* Validates every field before writing anything. Returns FALSE to keep the dialog open. */
 static BOOL OnOk(HWND hDlg)
@@ -8,8 +7,7 @@ static BOOL OnOk(HWND hDlg)
     int m;
 
     GetDlgItemText(hDlg, IDC_SCHEMENAME, settings.szScheme, sizeof(settings.szScheme));
-    /* Surrounding blanks are fine, as they're dropped when the INI file is read. */
-    if (strspn(settings.szScheme, " \t") == strlen(settings.szScheme))
+    if (!settings.szScheme[0])
     {
         ShowError(hDlg, IDC_SCHEMENAME, LBL_NOSCHEME, -1);
         return FALSE;
@@ -63,8 +61,7 @@ void OnInitDialog(HWND hDlg)
 
     LoadSettings(&settings);
 
-    SendDlgItemMessage(hDlg, IDC_SCHEMENAME, EM_LIMITTEXT, SCHEME_NAME_SIZE - 1, 0L);
-    SetDlgItemText(hDlg, IDC_SCHEMENAME, settings.szScheme);
+    InitSchemeList(hDlg, IDC_SCHEMENAME, settings.szScheme);
 
     for (m = 0; m < 12; m++)
     {

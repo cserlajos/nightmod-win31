@@ -13,7 +13,7 @@ CAPTION "Color Scheduler"
 FONT 8, "MS Sans Serif"
 BEGIN
     GROUPBOX    "Night Scheme", IDC_SCHEMEGROUP,     6,   3, 168,  43
-    EDITTEXT    IDC_SCHEMENAME,                     14,  16, 152,  12, ES_AUTOHSCROLL
+    COMBOBOX    IDC_SCHEMENAME,                     14,  16, 152,  80, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
     LTEXT       "Use the Color settings to edit the scheme.",
                 IDC_SCHEMEHINT,                     14,  33, 152,   8
 

@@ -1,5 +1,34 @@
 #include "src\nightcpl.h"
 
+static void AddSchemeNames(HWND hCombo, HGLOBAL hNames)
+{
+    LPSTR p;
+
+    for (p = (LPSTR)GlobalLock(hNames); *p; p += lstrlen(p) + 1)
+        if (lstrlen(p) < SCHEME_NAME_SIZE)
+            SendMessage(hCombo, CB_ADDSTRING, 0, (LPARAM)p);
+
+    GlobalUnlock(hNames);
+}
+
+/* Fills the list and selects the current scheme, or nothing if it doesn't exist. */
+void InitSchemeList(HWND hDlg, int nId, const char *lpszCurrent)
+{
+    HWND hCombo = GetDlgItem(hDlg, nId);
+    HGLOBAL hNames = LoadSchemeNames();
+
+    if (hNames)
+    {
+        AddSchemeNames(hCombo, hNames);
+        GlobalFree(hNames);
+    }
+
+    SendMessage(hCombo, CB_SETCURSEL,
+                (WPARAM)SendMessage(hCombo, CB_FINDSTRINGEXACT, (WPARAM)-1,
+                                    (LPARAM)lpszCurrent),
+                0L);
+}
+
 /* All hour fields are edit controls, so they share one original window procedure. */
 static WNDPROC g_lpfnEditProc;
 

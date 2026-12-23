@@ -15,10 +15,11 @@ BOOL GetHour(HWND hDlg, int nId, int *lpHour)
 
 void FocusField(HWND hDlg, int nId)
 {
-    HWND hEdit = GetDlgItem(hDlg, nId);
+    HWND hField = GetDlgItem(hDlg, nId);
 
-    SendMessage(hDlg, WM_NEXTDLGCTL, (WPARAM)hEdit, 1L);
-    SendMessage(hEdit, EM_SETSEL, 0, MAKELPARAM(0, 32767));
+    SendMessage(hDlg, WM_NEXTDLGCTL, (WPARAM)hField, 1L);
+    if (SendMessage(hField, WM_GETDLGCODE, 0, 0L) & DLGC_HASSETSEL)
+        SendMessage(hField, EM_SETSEL, 0, MAKELPARAM(0, 32767));
 }
 
 void SetDlgItemLabel(HWND hDlg, int nId, int nLabel)
