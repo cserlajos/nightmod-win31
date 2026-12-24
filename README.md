@@ -16,12 +16,13 @@ it saves your day colors and applies your night scheme. When day returns, it res
 ## Features
 
 - Monthly night schedule, with separate start and end hours for each month.
-- Night scheme chosen from the Control Panel color schemes. Set the scheme name in the Control Panel applet or `NIGHTMOD.INI`.
+- Night scheme chosen from the Control Panel color schemes. 
+- The desired night scheme and the scheduling is configurable in a Control Panel applet.
 - Day colors are backed up and restored when night ends.
 - Shows the night start and end times in its window.
 - Separate icons for the program, day, and night states.
 - Only one instance can run at a time. Starting a second copy brings the first to the front.
-- On first launch, creates `NIGHTMOD.INI` and adds a built-in dark night scheme to `CONTROL.INI`.
+- On first launch, it automatically creates its default configuration in `NIGHTMOD.INI` and adds a built-in dark night scheme to `CONTROL.INI`.
 - Full support for internationalization - `NIGHTMOD.INI` allows the translation of all the labels present in the application to any language.
 
 ## Requirements
@@ -57,21 +58,22 @@ If your folders or your Turbo C++ installation are elsewhere, open each project 
 ### Shared library (`nightlib\`)
 
 - Open `nightlib\NIGHTLIB.PRJ` using `Project > Open project...`. The project consists of `SRC\NIGHTLIB.CPP`, `SRC\CONFIG.CPP` and `NIGHTLIB.DEF`.
-- In `Options > Application...`, select `Windows DLL`.
-- In `Options > Compiler > Code generation...`, select the `Compact` memory model.
+- Verify that `Options > Application...` has `Linker Output` set to `Windows DLL`.
+- Verify that `Options > Compiler > Code generation...` uses the `Compact` memory model.
 
 The other two projects need no import library: their `.DEF` files list the functions they import from `NIGHTLIB.DLL`.
 
 ### Night Mode (`nightmod\`)
 
 - Open `nightmod\NIGHTMOD.PRJ` using `Project > Open project...`
-- Ensure that the target linker output is configured as `Windows EXE`, and the selected memory model is `Compact`, by checking `Options > Application options...`.
+- Verify that `Options > Application...` has `Linker Output` set to `Windows EXE`.
+- Verify that `Options > Compiler > Code generation...` uses the `Compact` memory model.
 
 ### Control Panel applet (`nightcpl\`)
 
 - Open `nightcpl\NIGHTCPL.PRJ` using `Project > Open project...`.
-- In `Options > Application...`, select `Windows DLL`.
-- In `Options > Compiler > Code generation...`, select the `Compact` memory model.
+- Verify that `Options > Application...` has `Linker Output` set to `Windows DLL`.
+- Verify that `Options > Compiler > Code generation...` uses the `Compact` memory model.
 
 ### Installer (`nightins\`)
 
