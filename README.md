@@ -88,6 +88,8 @@ Before installing over an existing copy, exit the scheduler and close Control Pa
 - adds Night Mode to the `run=` line of `WIN.INI`, so that it starts with Windows, and starts it right away;
 - creates a Program Manager group with icons for the scheduler, the readme and the uninstaller.
 
+Setup runs on Windows 3.1x only. It stops with a message on Windows 95 or later, and on any version of Windows NT.
+
 Uninstalling closes the scheduler, restores the day colors if the night colors are active, removes Night Mode from `run=`, and deletes the installed files and `NIGHTMOD.INI`. Close Control Panel first. The night schemes stay in `CONTROL.INI`.
 
 The installer and uninstaller change `run=` by running `NIGHTMOD.EXE /register` and `NIGHTMOD.EXE /unregister`. Other programs on the line are kept.

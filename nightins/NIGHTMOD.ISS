@@ -7,6 +7,9 @@ AppName=Night Mode
 AppVerName=Night Mode 1.0
 DefaultDirName=C:\NIGHTMOD
 DefaultGroupName=Night Mode
+; Only Windows / WfW 3.1x is supported
+MinVersion=3.1,0
+OnlyBelowVersion=4.0,0
 
 [Files]
 Source: "..\nightmod\bin\nightmod.exe"; DestDir: "{app}"
