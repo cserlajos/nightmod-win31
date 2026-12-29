@@ -47,7 +47,8 @@ static const LABEL g_Labels[LBL_COUNT] = {
     { "September",               "September" },
     { "October",                 "October" },
     { "November",                "November" },
-    { "December",                "December" }
+    { "December",                "December" },
+    { "QuitConfirmMsg",          "Do you want to quit the scheduler? Your colors will no longer change between day and night." }
 };
 
 /* Default Budapest (47.5 N, 19.0 E) monthly schedule, indexed 0..11 */

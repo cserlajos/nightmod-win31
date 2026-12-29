@@ -6,10 +6,14 @@
 #include "src\resource.h"
 #include "..\nightlib\src\nightlib.h"
 
+/* Closes the scheduler without asking, unlike WM_CLOSE. Sent by /unregister. */
+#define QUIT_MSG    "NightModeQuit"
+
 extern char g_szWindowTitle[64];
 extern char g_szStartPrefix[64];
 extern char g_szEndPrefix[64];
 extern char g_szUndefinedMsg[256];
+extern char g_szQuitConfirmMsg[256];
 extern char g_szNightIni[NL_PATH_SIZE];
 void EnsureNightIniExists(void);
 void LoadI18nLabels(HWND hWnd);
@@ -28,6 +32,8 @@ void OnTimer(HWND hWnd, WPARAM wParam);
 void OnConfigChanged(HWND hWnd);
 void OnSysColorChange(HWND hWnd);
 void OnPaint(HWND hWnd);
+void OnClose(HWND hWnd);
+void OnQuitRequest(HWND hWnd);
 void OnDestroy(HWND hWnd);
 
 BOOL RegisterMainWindowClass(HINSTANCE hInstance);

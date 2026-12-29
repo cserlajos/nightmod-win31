@@ -15,8 +15,9 @@ Every minute it checks the time against this month's schedule.
   color scheme.
 - When day returns, it restores your day colors.
 
-Closing its window stops the scheduler. The colors stay as they are
-until you start it again from the "Night Mode" icon.
+To keep the scheduler running, minimize its window. If you close the
+window, it asks whether to quit. After you choose Yes, the colors stay
+as they are until you start it again from the "Night Mode" icon.
 
 
 SETTINGS

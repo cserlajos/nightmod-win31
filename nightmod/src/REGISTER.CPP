@@ -68,7 +68,7 @@ void UnregisterNightMode(void)
 
     /* Closed first, so that its timer can't bring the night colors back. */
     if (hWnd)
-        SendMessage(hWnd, WM_CLOSE, 0, 0L);
+        SendMessage(hWnd, RegisterWindowMessage(QUIT_MSG), 0, 0L);
 
     RestoreDayColors();
     UpdateRunEntry(NULL);

@@ -5,6 +5,8 @@
 #define TIMER_MS        60000U  /* 60 seconds (fits in 16-bit UINT) */
 
 static BOOL g_bStarted = FALSE;
+static BOOL g_bConfirmingQuit = FALSE;
+static BOOL g_bQuitRequested = FALSE;
 
 void OnPaint(HWND hWnd)
 {
@@ -63,6 +65,39 @@ void OnTimer(HWND hWnd, WPARAM wParam)
 void OnSysColorChange(HWND hWnd)
 {
     InvalidateRect(hWnd, NULL, TRUE);
+}
+
+/* The user closing the window, which is easily done by accident. */
+void OnClose(HWND hWnd)
+{
+    int nAnswer;
+
+    if (g_bConfirmingQuit)
+        return;
+
+    g_bConfirmingQuit = TRUE;
+    nAnswer = MessageBox(hWnd, g_szQuitConfirmMsg, g_szWindowTitle,
+                         MB_YESNO | MB_ICONQUESTION | MB_DEFBUTTON2);
+    g_bConfirmingQuit = FALSE;
+
+    if (nAnswer == IDYES || g_bQuitRequested)
+        DestroyWindow(hWnd);
+}
+
+/* The uninstaller's QUIT_MSG: closes the scheduler without asking the user. */
+void OnQuitRequest(HWND hWnd)
+{
+    if (g_bConfirmingQuit)
+    {
+        /*
+         * Dismisses the question, after which OnClose destroys the window. The answer is posted,
+         * as a sent message wouldn't wake the message box's loop to make it exit.
+         */
+        g_bQuitRequested = TRUE;
+        PostMessage(GetLastActivePopup(hWnd), WM_COMMAND, IDNO, 0L);
+    }
+    else
+        DestroyWindow(hWnd);
 }
 
 void OnDestroy(HWND hWnd)

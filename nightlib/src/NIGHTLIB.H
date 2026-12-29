@@ -32,7 +32,8 @@ enum {
     LBL_SCHEMEHINT,
     LBL_SCHEDULEHINT,
     LBL_MONTH,                  /* 12 consecutive entries, January first */
-    LBL_COUNT = LBL_MONTH + 12
+    LBL_QUITCONFIRM = LBL_MONTH + 12,
+    LBL_COUNT
 };
 
 /*

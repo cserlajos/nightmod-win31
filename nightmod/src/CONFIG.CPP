@@ -10,6 +10,7 @@ char g_szWindowTitle[64]   = "";
 char g_szStartPrefix[64]   = "";
 char g_szEndPrefix[64]     = "";
 char g_szUndefinedMsg[256] = "";
+char g_szQuitConfirmMsg[256] = "";
 char g_szNightIni[NL_PATH_SIZE] = "";
 
 static MONTHSCHEDULE g_CachedSchedule[12];
@@ -28,6 +29,7 @@ void LoadI18nLabels(HWND hWnd)
     NlLoadLabel(LBL_NIGHTSTART, g_szStartPrefix, sizeof(g_szStartPrefix));
     NlLoadLabel(LBL_NIGHTEND, g_szEndPrefix, sizeof(g_szEndPrefix));
     NlLoadLabel(LBL_UNDEFINEDMSG, g_szUndefinedMsg, sizeof(g_szUndefinedMsg));
+    NlLoadLabel(LBL_QUITCONFIRM, g_szQuitConfirmMsg, sizeof(g_szQuitConfirmMsg));
 
     if (hWnd)
     {

@@ -20,6 +20,7 @@ it saves your day colors and applies your night scheme. When day returns, it res
 - The desired night scheme and the scheduling is configurable in a Control Panel applet.
 - Day colors are backed up and restored when night ends.
 - Shows the night start and end times in its window.
+- Asks for confirmation before quitting when its window is closed. The uninstaller and the end of the Windows session stop it without asking.
 - Separate icons for the program, day, and night states.
 - Only one instance can run at a time. Starting a second copy brings the first to the front.
 - On first launch, it automatically creates its default configuration in `NIGHTMOD.INI` and adds a built-in dark night scheme to `CONTROL.INI`.
@@ -127,7 +128,7 @@ When `NIGHTMOD.INI` doesn't exist, the night schemes are also added to `[color s
 
 ### Translating
 
-The `[i18n]` section of `NIGHTMOD.INI` in the Windows directory holds the keys below, with their English text until you edit them. The scheduler also uses `NightStartLabel`, `NightEndLabel` and `UndefinedNightSchemeMsg`.
+The `[i18n]` section of `NIGHTMOD.INI` in the Windows directory holds the keys below, with their English text until you edit them. The scheduler also uses `NightStartLabel`, `NightEndLabel`, `UndefinedNightSchemeMsg` and `QuitConfirmMsg`. The Yes and No buttons of the quit confirmation come from Windows, in its own language.
 
 | Key | English text |
 | --- | --- |

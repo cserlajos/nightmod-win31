@@ -7,6 +7,7 @@
 
 static char szAppName[] = SCHEDULER_CLASS;
 static UINT g_uConfigChangedMsg;
+static UINT g_uQuitMsg;
 
 void SetModeIcon(HWND hWnd, BOOL bNight)
 {
@@ -21,6 +22,12 @@ LRESULT CALLBACK _export WndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lPar
     if (g_uConfigChangedMsg && msg == g_uConfigChangedMsg)
     {
         OnConfigChanged(hWnd);
+        return 0;
+    }
+
+    if (g_uQuitMsg && msg == g_uQuitMsg)
+    {
+        OnQuitRequest(hWnd);
         return 0;
     }
 
@@ -41,6 +48,11 @@ LRESULT CALLBACK _export WndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lPar
         OnPaint(hWnd);
         return 0;
 
+    /* Not sent when the Windows session ends, so that stays silent. */
+    case WM_CLOSE:
+        OnClose(hWnd);
+        return 0;
+
     case WM_DESTROY:
         OnDestroy(hWnd);
         return 0;
@@ -51,14 +63,18 @@ LRESULT CALLBACK _export WndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lPar
 void ActivateMainWindow(void)
 {
     HWND hWnd = FindWindow(szAppName, NULL);
+    HWND hActive;
 
     if (!hWnd)
         return;
 
     if (IsIconic(hWnd))
         ShowWindow(hWnd, SW_RESTORE);
-    BringWindowToTop(hWnd);
-    SetActiveWindow(hWnd);
+
+    /* The window itself is disabled while it shows a message box. */
+    hActive = GetLastActivePopup(hWnd);
+    BringWindowToTop(hActive);
+    SetActiveWindow(hActive);
 }
 
 BOOL RegisterMainWindowClass(HINSTANCE hInstance)
@@ -66,6 +82,7 @@ BOOL RegisterMainWindowClass(HINSTANCE hInstance)
     WNDCLASS wc;
 
     g_uConfigChangedMsg = RegisterWindowMessage(CONFIG_CHANGED_MSG);
+    g_uQuitMsg = RegisterWindowMessage(QUIT_MSG);
 
     wc.style         = 0;
     wc.lpfnWndProc   = WndProc;
