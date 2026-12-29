@@ -58,8 +58,8 @@ void OnPaint(HWND hWnd)
 /*---------------------------------------------------------------------------
  *  Function:   OnCreate
  *
- *  Purpose:    Handles WM_CREATE: loads the configuration, applies the
- *              colors and starts the schedule timer.
+ *  Purpose:    Handles WM_CREATE: loads the configuration, starts the
+ *              schedule timer and applies the colors.
  *
  *  Parameters:
  *      hWnd  [in]  Main window.
@@ -77,9 +77,10 @@ LRESULT OnCreate(HWND hWnd)
     if (!ValidateNightScheme(hWnd))
         return -1;
 
-    ApplyScheduleColor(hWnd);
     if (!SetTimer(hWnd, ID_TIMER, TIMER_MS, NULL))
         return -1;
+
+    ApplyScheduleColor(hWnd);
     g_bStarted = TRUE;
     return 0;
 }
