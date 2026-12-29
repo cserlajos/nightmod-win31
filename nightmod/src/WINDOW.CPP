@@ -2,6 +2,7 @@
 
 #define CLIENT_W        300
 #define CLIENT_H        72
+#define SCREEN_MARGIN   10
 #define WND_STYLE       (WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX | WS_MINIMIZE)
 
 static char szAppName[] = SCHEDULER_CLASS;
@@ -83,15 +84,20 @@ BOOL RegisterMainWindowClass(HINSTANCE hInstance)
 HWND CreateMainWindow(HINSTANCE hInstance)
 {
     RECT winRc;
+    int cx, cy;
 
     /* Outer size for a CLIENT_W x CLIENT_H client area, including caption and frame. */
     SetRect(&winRc, 0, 0, CLIENT_W, CLIENT_H);
     AdjustWindowRect(&winRc, WND_STYLE, FALSE);
+    cx = winRc.right - winRc.left;
+    cy = winRc.bottom - winRc.top;
 
+    /* The window starts minimized; this is where it appears when restored. */
     return CreateWindow(szAppName,
                         g_szWindowTitle,
                         WND_STYLE,
-                        CW_USEDEFAULT, CW_USEDEFAULT,
-                        winRc.right - winRc.left, winRc.bottom - winRc.top,
+                        GetSystemMetrics(SM_CXSCREEN) - cx - SCREEN_MARGIN,
+                        GetSystemMetrics(SM_CYSCREEN) - cy - SCREEN_MARGIN,
+                        cx, cy,
                         NULL, NULL, hInstance, NULL);
 }
