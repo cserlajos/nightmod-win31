@@ -30,8 +30,8 @@ Open Control Panel and double-click "Color Scheduler". There you can:
 
 Press OK to apply the changes right away.
 
-The default night scheme is "CS Night Mode". On a 256-color display,
-choose "CS Night Mode (256 colors)". You can edit these schemes, or
+The default night scheme is "Night Mode". On a 256-color display,
+choose "Night Mode (256 colors)". You can edit these schemes, or
 create your own, with Color in Control Panel.
 
 
