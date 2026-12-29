@@ -23,6 +23,14 @@ static BOOL g_bStarted = FALSE;
 static BOOL g_bConfirmingQuit = FALSE;
 static BOOL g_bQuitRequested = FALSE;
 
+/*---------------------------------------------------------------------------
+ *  Function:   OnPaint
+ *
+ *  Purpose:    Draws the night start and end times and the application icon.
+ *
+ *  Parameters:
+ *      hWnd  [in]  Main window.
+ *---------------------------------------------------------------------------*/
 void OnPaint(HWND hWnd)
 {
     PAINTSTRUCT ps;
@@ -47,7 +55,22 @@ void OnPaint(HWND hWnd)
     EndPaint(hWnd, &ps);
 }
 
-/* Returns -1 to abort window creation. */
+/*---------------------------------------------------------------------------
+ *  Function:   OnCreate
+ *
+ *  Purpose:    Handles WM_CREATE: loads the configuration, applies the
+ *              colors and starts the schedule timer.
+ *
+ *  Parameters:
+ *      hWnd  [in]  Main window.
+ *
+ *  Returns:
+ *      0 on success, -1 to abort window creation (undefined night scheme or
+ *      no timer available).
+ *
+ *  Side Effects:
+ *      May change the system colors.
+ *---------------------------------------------------------------------------*/
 LRESULT OnCreate(HWND hWnd)
 {
     LoadConfig(hWnd);
@@ -61,6 +84,15 @@ LRESULT OnCreate(HWND hWnd)
     return 0;
 }
 
+/*---------------------------------------------------------------------------
+ *  Function:   OnConfigChanged
+ *
+ *  Purpose:    Reloads the configuration and reapplies the colors. Ignored
+ *              until startup has finished.
+ *
+ *  Parameters:
+ *      hWnd  [in]  Main window.
+ *---------------------------------------------------------------------------*/
 void OnConfigChanged(HWND hWnd)
 {
     /* Can arrive while the startup error box is open; applying colors then would strand them. */
@@ -71,18 +103,47 @@ void OnConfigChanged(HWND hWnd)
     ReapplyScheduleColor(hWnd);
 }
 
+/*---------------------------------------------------------------------------
+ *  Function:   OnTimer
+ *
+ *  Purpose:    Runs the periodic schedule check.
+ *
+ *  Parameters:
+ *      hWnd    [in]  Main window.
+ *      wParam  [in]  Timer ID.
+ *---------------------------------------------------------------------------*/
 void OnTimer(HWND hWnd, WPARAM wParam)
 {
     if (wParam == ID_TIMER)
         ApplyScheduleColor(hWnd);
 }
 
+/*---------------------------------------------------------------------------
+ *  Function:   OnSysColorChange
+ *
+ *  Purpose:    Repaints the window in the new system colors.
+ *
+ *  Parameters:
+ *      hWnd  [in]  Main window.
+ *---------------------------------------------------------------------------*/
 void OnSysColorChange(HWND hWnd)
 {
     InvalidateRect(hWnd, NULL, TRUE);
 }
 
-/* The user closing the window, which is easily done by accident. */
+/*---------------------------------------------------------------------------
+ *  Function:   OnClose
+ *
+ *  Purpose:    Asks for confirmation before quitting, as the window is easily
+ *              closed by accident.
+ *
+ *  Parameters:
+ *      hWnd  [in]  Main window.
+ *
+ *  Side Effects:
+ *      Destroys the window on Yes, or if OnQuitRequest() was called while
+ *      asking.
+ *---------------------------------------------------------------------------*/
 void OnClose(HWND hWnd)
 {
     int nAnswer;
@@ -99,7 +160,19 @@ void OnClose(HWND hWnd)
         DestroyWindow(hWnd);
 }
 
-/* The uninstaller's QUIT_MSG: closes the scheduler without asking the user. */
+/*---------------------------------------------------------------------------
+ *  Function:   OnQuitRequest
+ *
+ *  Purpose:    Handles the uninstaller's QUIT_MSG: closes the scheduler
+ *              without asking the user.
+ *
+ *  Parameters:
+ *      hWnd  [in]  Main window.
+ *
+ *  Side Effects:
+ *      Destroys the window. If the quit question is open, dismisses it and
+ *      leaves that to OnClose().
+ *---------------------------------------------------------------------------*/
 void OnQuitRequest(HWND hWnd)
 {
     if (g_bConfirmingQuit)
@@ -115,6 +188,14 @@ void OnQuitRequest(HWND hWnd)
         DestroyWindow(hWnd);
 }
 
+/*---------------------------------------------------------------------------
+ *  Function:   OnDestroy
+ *
+ *  Purpose:    Stops the timer and ends the message loop.
+ *
+ *  Parameters:
+ *      hWnd  [in]  Main window.
+ *---------------------------------------------------------------------------*/
 void OnDestroy(HWND hWnd)
 {
     KillTimer(hWnd, ID_TIMER);

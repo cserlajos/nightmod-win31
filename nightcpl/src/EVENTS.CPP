@@ -14,7 +14,21 @@
 
 #include "src\nightcpl.h"
 
-/* Validates every field before writing anything. Returns FALSE to keep the dialog open. */
+/*---------------------------------------------------------------------------
+ *  Function:   OnOk
+ *
+ *  Purpose:    Validates every field before writing anything, then saves.
+ *
+ *  Parameters:
+ *      hDlg  [in]  Settings dialog.
+ *
+ *  Returns:
+ *      TRUE if saved, FALSE to keep the dialog open.
+ *
+ *  Side Effects:
+ *      Saves the settings and notifies the scheduler, or shows an error
+ *      and focuses the offending field.
+ *---------------------------------------------------------------------------*/
 static BOOL OnOk(HWND hDlg)
 {
     SETTINGS settings;
@@ -56,6 +70,18 @@ static BOOL OnOk(HWND hDlg)
     return TRUE;
 }
 
+/*---------------------------------------------------------------------------
+ *  Function:   OnInitDialog
+ *
+ *  Purpose:    Translates the captions, fills in the current settings and
+ *              centers the dialog.
+ *
+ *  Parameters:
+ *      hDlg  [in]  Settings dialog.
+ *
+ *  Side Effects:
+ *      Completes NIGHTMOD.INI and subclasses the hour fields.
+ *---------------------------------------------------------------------------*/
 void OnInitDialog(HWND hDlg)
 {
     SETTINGS settings;
@@ -88,7 +114,20 @@ void OnInitDialog(HWND hDlg)
     CenterOnScreen(hDlg);
 }
 
-/* The arrows next to an hour field count up or down, wrapping at midnight. */
+/*---------------------------------------------------------------------------
+ *  Function:   OnVScroll
+ *
+ *  Purpose:    Steps an hour field up or down on an arrow click, wrapping
+ *              at midnight. An invalid or empty field becomes 0.
+ *
+ *  Parameters:
+ *      hDlg    [in]  Settings dialog.
+ *      wParam  [in]  SB_LINEUP or SB_LINEDOWN; others are ignored.
+ *      lParam  [in]  High word holds the arrow control's handle.
+ *
+ *  Side Effects:
+ *      Moves the focus to the hour field.
+ *---------------------------------------------------------------------------*/
 void OnVScroll(HWND hDlg, WPARAM wParam, LPARAM lParam)
 {
     int nId;
@@ -109,6 +148,21 @@ void OnVScroll(HWND hDlg, WPARAM wParam, LPARAM lParam)
     FocusField(hDlg, nId);
 }
 
+/*---------------------------------------------------------------------------
+ *  Function:   OnCommand
+ *
+ *  Purpose:    Handles the OK and Cancel buttons.
+ *
+ *  Parameters:
+ *      hDlg    [in]  Settings dialog.
+ *      wParam  [in]  Control ID.
+ *
+ *  Returns:
+ *      TRUE for IDOK and IDCANCEL, otherwise FALSE.
+ *
+ *  Side Effects:
+ *      May end the dialog; OK does so only after a successful save.
+ *---------------------------------------------------------------------------*/
 BOOL OnCommand(HWND hDlg, WPARAM wParam)
 {
     switch (wParam)

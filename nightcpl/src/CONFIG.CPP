@@ -17,7 +17,18 @@
 #define SCHEME_LIST_FIRST_SIZE     1024
 #define SCHEME_LIST_MAX_SIZE       32767
 
-/* Returns a double-NUL terminated list of scheme names, to be freed with GlobalFree, or NULL. */
+/*---------------------------------------------------------------------------
+ *  Function:   LoadSchemeNames
+ *
+ *  Purpose:    Reads the names of all color schemes in CONTROL.INI.
+ *
+ *  Returns:
+ *      Handle to a double-NUL terminated list of names, or NULL if out of
+ *      memory.
+ *
+ *  Side Effects:
+ *      Calls GlobalAlloc(); caller must release via GlobalFree().
+ *---------------------------------------------------------------------------*/
 HGLOBAL LoadSchemeNames(void)
 {
     long cbNames = SCHEME_LIST_FIRST_SIZE;
@@ -44,6 +55,14 @@ HGLOBAL LoadSchemeNames(void)
     }
 }
 
+/*---------------------------------------------------------------------------
+ *  Function:   LoadSettings
+ *
+ *  Purpose:    Loads the night scheme name and the monthly schedule.
+ *
+ *  Parameters:
+ *      lpSettings  [out] Receives the settings.
+ *---------------------------------------------------------------------------*/
 void LoadSettings(SETTINGS *lpSettings)
 {
     int m;
@@ -54,6 +73,21 @@ void LoadSettings(SETTINGS *lpSettings)
         NlLoadMonthSchedule(m, &lpSettings->startHr[m], &lpSettings->endHr[m]);
 }
 
+/*---------------------------------------------------------------------------
+ *  Function:   SaveSettings
+ *
+ *  Purpose:    Saves the night scheme name and the monthly schedule.
+ *
+ *  Parameters:
+ *      lpSettings  [in]  Settings to save; not validated.
+ *
+ *  Returns:
+ *      TRUE on success, FALSE at the first failed write.
+ *
+ *  Side Effects:
+ *      Completes and writes NIGHTMOD.INI. Earlier writes are not undone on
+ *      failure.
+ *---------------------------------------------------------------------------*/
 BOOL SaveSettings(const SETTINGS *lpSettings)
 {
     char szNightIni[NL_PATH_SIZE];
@@ -72,6 +106,14 @@ BOOL SaveSettings(const SETTINGS *lpSettings)
     return TRUE;
 }
 
+/*---------------------------------------------------------------------------
+ *  Function:   NotifyScheduler
+ *
+ *  Purpose:    Tells a running scheduler to reload its configuration.
+ *
+ *  Side Effects:
+ *      Posts CONFIG_CHANGED_MSG to the scheduler window, if there is one.
+ *---------------------------------------------------------------------------*/
 void NotifyScheduler(void)
 {
     HWND hWnd = FindWindow(SCHEDULER_CLASS, NULL);

@@ -14,7 +14,22 @@
 #define NIGHTLIB_BUILD
 #include "src\nightlib.h"
 
-/* Loaded along with Control Panel, so there must be no file access here. */
+/*---------------------------------------------------------------------------
+ *  Function:   LibMain
+ *
+ *  Purpose:    DLL entry point. The DLL is loaded along with Control Panel,
+ *              so there must be no file access here.
+ *
+ *  Parameters:
+ *      hInstance    [in]  Unused.
+ *      wDataSeg     [in]  Unused.
+ *      cbHeapSize   [in]  Local heap size; if nonzero, the data segment is
+ *                         unlocked.
+ *      lpszCmdLine  [in]  Unused.
+ *
+ *  Returns:
+ *      1 (success).
+ *---------------------------------------------------------------------------*/
 extern "C" int FAR PASCAL LibMain(HINSTANCE hInstance, WORD wDataSeg,
                                   WORD cbHeapSize, LPSTR lpszCmdLine)
 {

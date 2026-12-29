@@ -14,6 +14,25 @@
 
 #include "src\nightmod.h"
 
+/*---------------------------------------------------------------------------
+ *  Function:   WinMain
+ *
+ *  Purpose:    Scheduler entry point and message loop.
+ *
+ *  Parameters:
+ *      hInstance      [in]  Current instance.
+ *      hPrevInstance  [in]  Nonzero if an instance is already running.
+ *      lpszCmdLine    [in]  Empty, "/register" or "/unregister".
+ *      nCmdShow       [in]  SW_HIDE keeps the window hidden; otherwise it
+ *                           starts minimized.
+ *
+ *  Returns:
+ *      Exit code of the message loop, or 0 if it was never entered.
+ *
+ *  Side Effects:
+ *      The switches change autostart. A second instance only activates the
+ *      first one.
+ *---------------------------------------------------------------------------*/
 int PASCAL WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance,
                    LPSTR lpszCmdLine, int nCmdShow)
 {

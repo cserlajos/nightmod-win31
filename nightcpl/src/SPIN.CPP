@@ -23,7 +23,17 @@ static HWND g_hWndPressed = NULL;
 static UINT g_nPressed;                 /* SB_LINEUP or SB_LINEDOWN */
 static BOOL g_bOverPressed;             /* the cursor is still on the pressed arrow */
 
-/* Both halves get the same height, so that the two triangles come out the same size. */
+/*---------------------------------------------------------------------------
+ *  Function:   GetArrowRect
+ *
+ *  Purpose:    Gets the rectangle of one half of the control. Both halves get
+ *              the same height, so that the triangles come out the same size.
+ *
+ *  Parameters:
+ *      hWnd    [in]  Arrow control.
+ *      nArrow  [in]  SB_LINEUP or SB_LINEDOWN.
+ *      lpRect  [out] Receives the rectangle in client coordinates.
+ *---------------------------------------------------------------------------*/
 static void GetArrowRect(HWND hWnd, UINT nArrow, RECT *lpRect)
 {
     int height;
@@ -36,6 +46,16 @@ static void GetArrowRect(HWND hWnd, UINT nArrow, RECT *lpRect)
         lpRect->top = height / 2;
 }
 
+/*---------------------------------------------------------------------------
+ *  Function:   DrawArrow
+ *
+ *  Purpose:    Draws one arrow button in system colors, shaded while pressed.
+ *
+ *  Parameters:
+ *      hdc     [in]  Device context to draw on.
+ *      hWnd    [in]  Arrow control.
+ *      nArrow  [in]  SB_LINEUP or SB_LINEDOWN.
+ *---------------------------------------------------------------------------*/
 static void DrawArrow(HDC hdc, HWND hWnd, UINT nArrow)
 {
     BOOL bPressed = (g_hWndPressed == hWnd && g_nPressed == nArrow && g_bOverPressed);
@@ -72,11 +92,34 @@ static void DrawArrow(HDC hdc, HWND hWnd, UINT nArrow)
     DeleteObject(hbrArrow);
 }
 
+/*---------------------------------------------------------------------------
+ *  Function:   NotifyParent
+ *
+ *  Purpose:    Reports a click on the pressed arrow to the parent.
+ *
+ *  Parameters:
+ *      hWnd  [in]  Arrow control.
+ *
+ *  Side Effects:
+ *      Sends WM_VSCROLL to the parent window.
+ *---------------------------------------------------------------------------*/
 static void NotifyParent(HWND hWnd)
 {
     SendMessage(GetParent(hWnd), WM_VSCROLL, g_nPressed, MAKELPARAM(0, hWnd));
 }
 
+/*---------------------------------------------------------------------------
+ *  Function:   ReleaseArrow
+ *
+ *  Purpose:    Ends a button press; does nothing if the control isn't
+ *              pressed.
+ *
+ *  Parameters:
+ *      hWnd  [in]  Arrow control.
+ *
+ *  Side Effects:
+ *      Stops the repeat timer, releases the mouse capture and repaints.
+ *---------------------------------------------------------------------------*/
 static void ReleaseArrow(HWND hWnd)
 {
     if (g_hWndPressed != hWnd)
@@ -89,6 +132,24 @@ static void ReleaseArrow(HWND hWnd)
     InvalidateRect(hWnd, NULL, FALSE);
 }
 
+/*---------------------------------------------------------------------------
+ *  Function:   SpinWndProc
+ *
+ *  Purpose:    Window procedure of the up/down arrow control.
+ *
+ *  Parameters:
+ *      hWnd    [in]  Arrow control.
+ *      msg     [in]  Message.
+ *      wParam  [in]  Message parameter.
+ *      lParam  [in]  Message parameter.
+ *
+ *  Returns:
+ *      0 for handled messages, otherwise the DefWindowProc() result.
+ *
+ *  Side Effects:
+ *      Captures the mouse, runs a repeat timer and sends WM_VSCROLL to the
+ *      parent.
+ *---------------------------------------------------------------------------*/
 LRESULT CALLBACK _export SpinWndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam)
 {
     PAINTSTRUCT ps;
@@ -165,6 +226,21 @@ LRESULT CALLBACK _export SpinWndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM 
     return DefWindowProc(hWnd, msg, wParam, lParam);
 }
 
+/*---------------------------------------------------------------------------
+ *  Function:   RegisterSpinClass
+ *
+ *  Purpose:    Registers the arrow control's window class.
+ *
+ *  Parameters:
+ *      hInstance  [in]  Instance of the applet DLL.
+ *
+ *  Returns:
+ *      Nonzero on success, zero on failure.
+ *
+ *  Side Effects:
+ *      Registers the global class SPIN_CLASS; caller must release via
+ *      UnregisterClass().
+ *---------------------------------------------------------------------------*/
 BOOL RegisterSpinClass(HINSTANCE hInstance)
 {
     WNDCLASS wc;

@@ -29,12 +29,31 @@ char g_szNightIni[NL_PATH_SIZE] = "";
 
 static MONTHSCHEDULE g_CachedSchedule[12];
 
+/*---------------------------------------------------------------------------
+ *  Function:   EnsureNightIniExists
+ *
+ *  Purpose:    Completes NIGHTMOD.INI and looks up its path.
+ *
+ *  Side Effects:
+ *      May write NIGHTMOD.INI and CONTROL.INI; sets g_szNightIni.
+ *---------------------------------------------------------------------------*/
 void EnsureNightIniExists(void)
 {
     NlEnsureIniComplete();
     NlGetIniPath(g_szNightIni, sizeof(g_szNightIni));
 }
 
+/*---------------------------------------------------------------------------
+ *  Function:   LoadI18nLabels
+ *
+ *  Purpose:    Loads the scheduler's translated labels.
+ *
+ *  Parameters:
+ *      hWnd  [in]  Window whose title to update, or NULL.
+ *
+ *  Side Effects:
+ *      Overwrites the global label strings.
+ *---------------------------------------------------------------------------*/
 void LoadI18nLabels(HWND hWnd)
 {
     char szCurTitle[64];
@@ -53,6 +72,17 @@ void LoadI18nLabels(HWND hWnd)
     }
 }
 
+/*---------------------------------------------------------------------------
+ *  Function:   LoadConfig
+ *
+ *  Purpose:    Loads the labels and the 12-month schedule into memory.
+ *
+ *  Parameters:
+ *      hWnd  [in]  Window whose title to update, or NULL.
+ *
+ *  Side Effects:
+ *      Completes NIGHTMOD.INI; overwrites the labels and cached schedule.
+ *---------------------------------------------------------------------------*/
 void LoadConfig(HWND hWnd)
 {
     int m;
@@ -64,6 +94,17 @@ void LoadConfig(HWND hWnd)
         NlLoadMonthSchedule(m, &g_CachedSchedule[m].startHr, &g_CachedSchedule[m].endHr);
 }
 
+/*---------------------------------------------------------------------------
+ *  Function:   GetMonthSchedule
+ *
+ *  Purpose:    Gets a month's night hours from the cache filled by
+ *              LoadConfig().
+ *
+ *  Parameters:
+ *      monthIdx   [in]  Month (0..11; not checked).
+ *      lpStartHr  [out] Receives the night start hour.
+ *      lpEndHr    [out] Receives the night end hour.
+ *---------------------------------------------------------------------------*/
 void GetMonthSchedule(int monthIdx, int *lpStartHr, int *lpEndHr)
 {
     *lpStartHr = g_CachedSchedule[monthIdx].startHr;

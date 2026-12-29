@@ -51,6 +51,18 @@ static SYSCOLORMAP g_ColorMap[MAX_SYS_COLORS] = {
     { COLOR_BTNHIGHLIGHT,        "ButtonHilight" }
 };
 
+/*---------------------------------------------------------------------------
+ *  Function:   ParseRgbString
+ *
+ *  Purpose:    Parses a decimal "R G B" color; commas are accepted too.
+ *
+ *  Parameters:
+ *      lpszRgb     [in]  String to parse.
+ *      crFallback  [in]  Result if there are fewer than three values.
+ *
+ *  Returns:
+ *      The color, with each component clamped to 0..255.
+ *---------------------------------------------------------------------------*/
 static COLORREF ParseRgbString(const char *lpszRgb, COLORREF crFallback)
 {
     int r = 0, g = 0, b = 0;
@@ -80,6 +92,19 @@ static COLORREF ParseRgbString(const char *lpszRgb, COLORREF crFallback)
     return RGB((BYTE)r, (BYTE)g, (BYTE)b);
 }
 
+/*---------------------------------------------------------------------------
+ *  Function:   ParseSchemeToken
+ *
+ *  Purpose:    Parses one color of a scheme: a hex BGR value, or decimal
+ *              "R G B" if it contains spaces.
+ *
+ *  Parameters:
+ *      lpszToken   [in]  Token to parse.
+ *      crFallback  [in]  Result if the token is NULL or blank.
+ *
+ *  Returns:
+ *      The parsed color.
+ *---------------------------------------------------------------------------*/
 static COLORREF ParseSchemeToken(const char *lpszToken, COLORREF crFallback)
 {
     const char *p = lpszToken;
@@ -97,6 +122,15 @@ static COLORREF ParseSchemeToken(const char *lpszToken, COLORREF crFallback)
     return (COLORREF)(strtoul(p, NULL, 16) & 0x00FFFFFFUL);
 }
 
+/*---------------------------------------------------------------------------
+ *  Function:   FormatColorRefRgb
+ *
+ *  Purpose:    Formats a color as decimal "R G B".
+ *
+ *  Parameters:
+ *      cr       [in]  Color.
+ *      lpszOut  [out] Receives the text; needs at least 12 characters.
+ *---------------------------------------------------------------------------*/
 static void FormatColorRefRgb(COLORREF cr, char *lpszOut)
 {
     wsprintf(lpszOut, "%u %u %u",
@@ -105,6 +139,14 @@ static void FormatColorRefRgb(COLORREF cr, char *lpszOut)
              (UINT)GetBValue(cr));
 }
 
+/*---------------------------------------------------------------------------
+ *  Function:   IsAlreadyNightInIni
+ *
+ *  Purpose:    Checks the persisted mode; g_szNightIni must be set.
+ *
+ *  Returns:
+ *      TRUE if the night colors are in effect, otherwise FALSE.
+ *---------------------------------------------------------------------------*/
 static BOOL IsAlreadyNightInIni(void)
 {
     char szMode[16];
@@ -113,6 +155,15 @@ static BOOL IsAlreadyNightInIni(void)
     return (lstrcmpi(szMode, "Night") == 0);
 }
 
+/*---------------------------------------------------------------------------
+ *  Function:   BackupDayState
+ *
+ *  Purpose:    Saves the day scheme name and colors. Does nothing at night,
+ *              so night colors are never saved as day colors.
+ *
+ *  Side Effects:
+ *      Writes NIGHTMOD.INI.
+ *---------------------------------------------------------------------------*/
 static void BackupDayState(void)
 {
     char szCurScheme[80];
@@ -140,6 +191,20 @@ static void BackupDayState(void)
     }
 }
 
+/*---------------------------------------------------------------------------
+ *  Function:   LoadSchemeColorsFromControlIni
+ *
+ *  Purpose:    Reads a color scheme in the form SetSysColors() takes.
+ *
+ *  Parameters:
+ *      lpszSchemeName  [in]  Scheme name.
+ *      ids             [out] Receives the system color indexes.
+ *      vals            [out] Receives the colors.
+ *      lpCount         [out] Receives the number of colors read.
+ *
+ *  Returns:
+ *      TRUE if at least one color was read, otherwise FALSE.
+ *---------------------------------------------------------------------------*/
 static BOOL LoadSchemeColorsFromControlIni(const char *lpszSchemeName,
                                           int ids[MAX_SYS_COLORS],
                                           COLORREF vals[MAX_SYS_COLORS],
@@ -188,6 +253,15 @@ static BOOL LoadSchemeColorsFromControlIni(const char *lpszSchemeName,
     return (idx > 0);
 }
 
+/*---------------------------------------------------------------------------
+ *  Function:   BroadcastColorUpdate
+ *
+ *  Purpose:    Tells all applications that the colors have changed.
+ *
+ *  Side Effects:
+ *      Sends WM_WININICHANGE, posts WM_SYSCOLORCHANGE and repaints the
+ *      whole screen.
+ *---------------------------------------------------------------------------*/
 static void BroadcastColorUpdate(void)
 {
     /* Sent, not posted: the string has to outlive the delivery, and /unregister exits at once. */
@@ -196,6 +270,18 @@ static void BroadcastColorUpdate(void)
     InvalidateRect(NULL, NULL, TRUE);
 }
 
+/*---------------------------------------------------------------------------
+ *  Function:   ApplyPalette
+ *
+ *  Purpose:    Applies the night scheme or restores the day colors.
+ *
+ *  Parameters:
+ *      bNight  [in]  TRUE for night, FALSE for day.
+ *
+ *  Side Effects:
+ *      Changes the system colors and writes WIN.INI, CONTROL.INI and
+ *      NIGHTMOD.INI. Restoring does nothing unless night colors are in effect.
+ *---------------------------------------------------------------------------*/
 void ApplyPalette(BOOL bNight)
 {
     int ids[MAX_SYS_COLORS];
@@ -270,7 +356,15 @@ void ApplyPalette(BOOL bNight)
     }
 }
 
-/* For use without a window. Doesn't create NIGHTMOD.INI if there's none. */
+/*---------------------------------------------------------------------------
+ *  Function:   RestoreDayColors
+ *
+ *  Purpose:    Restores the day colors if night colors are in effect. Needs
+ *              no window, and doesn't create NIGHTMOD.INI if there's none.
+ *
+ *  Side Effects:
+ *      Sets g_szNightIni; see ApplyPalette().
+ *---------------------------------------------------------------------------*/
 void RestoreDayColors(void)
 {
     NlGetIniPath(g_szNightIni, sizeof(g_szNightIni));
@@ -278,6 +372,21 @@ void RestoreDayColors(void)
         ApplyPalette(FALSE);
 }
 
+/*---------------------------------------------------------------------------
+ *  Function:   ValidateNightScheme
+ *
+ *  Purpose:    Checks that the configured night scheme exists. LoadConfig()
+ *              must have run.
+ *
+ *  Parameters:
+ *      hWnd  [in]  Owner of the error message.
+ *
+ *  Returns:
+ *      TRUE if the scheme exists, otherwise FALSE.
+ *
+ *  Side Effects:
+ *      Shows an error message on failure.
+ *---------------------------------------------------------------------------*/
 BOOL ValidateNightScheme(HWND hWnd)
 {
     char szNightScheme[80];

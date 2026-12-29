@@ -18,7 +18,18 @@
 #define RUN_SIZE        512
 #define RUN_SEPARATORS  " ,"
 
-/* TRUE for a run= entry that starts Night Mode, from whichever folder. */
+/*---------------------------------------------------------------------------
+ *  Function:   IsNightModeEntry
+ *
+ *  Purpose:    Checks whether a run= entry starts Night Mode, from whichever
+ *              folder.
+ *
+ *  Parameters:
+ *      lpszEntry  [in]  One entry of the run= line.
+ *
+ *  Returns:
+ *      TRUE if it is a Night Mode entry, otherwise FALSE.
+ *---------------------------------------------------------------------------*/
 static BOOL IsNightModeEntry(const char *lpszEntry)
 {
     const char *lpszName = lpszEntry + lstrlen(lpszEntry);
@@ -29,10 +40,19 @@ static BOOL IsNightModeEntry(const char *lpszEntry)
     return lstrcmpi(lpszName, "NIGHTMOD.EXE") == 0 || lstrcmpi(lpszName, "NIGHTMOD") == 0;
 }
 
-/*
- * Removes Night Mode from the run= line of WIN.INI, then appends lpszAdd unless it's NULL.
- * The other programs on the line are kept.
- */
+/*---------------------------------------------------------------------------
+ *  Function:   UpdateRunEntry
+ *
+ *  Purpose:    Removes Night Mode from the run= line of WIN.INI, then appends
+ *              a new entry. Other programs on the line are kept.
+ *
+ *  Parameters:
+ *      lpszAdd  [in]  Entry to append, or NULL to only remove.
+ *
+ *  Side Effects:
+ *      Writes WIN.INI, unless the old line may have been cut off or the new
+ *      one doesn't fit in RUN_SIZE.
+ *---------------------------------------------------------------------------*/
 static void UpdateRunEntry(const char *lpszAdd)
 {
     char szRun[RUN_SIZE];
@@ -66,6 +86,17 @@ static void UpdateRunEntry(const char *lpszAdd)
     WriteProfileString("windows", "run", szNew);
 }
 
+/*---------------------------------------------------------------------------
+ *  Function:   RegisterNightMode
+ *
+ *  Purpose:    Makes this executable start with Windows.
+ *
+ *  Parameters:
+ *      hInstance  [in]  Current instance.
+ *
+ *  Side Effects:
+ *      Writes the run= line of WIN.INI.
+ *---------------------------------------------------------------------------*/
 void RegisterNightMode(HINSTANCE hInstance)
 {
     char szSelf[144];
@@ -74,7 +105,16 @@ void RegisterNightMode(HINSTANCE hInstance)
         UpdateRunEntry(szSelf);
 }
 
-/* Prepares for uninstalling: stops the scheduler and undoes its changes to Windows. */
+/*---------------------------------------------------------------------------
+ *  Function:   UnregisterNightMode
+ *
+ *  Purpose:    Prepares for uninstalling: stops the scheduler and undoes its
+ *              changes to Windows.
+ *
+ *  Side Effects:
+ *      Closes a running scheduler, restores the day colors and removes the
+ *      autostart entry.
+ *---------------------------------------------------------------------------*/
 void UnregisterNightMode(void)
 {
     HWND hWnd = FindWindow(SCHEDULER_CLASS, NULL);

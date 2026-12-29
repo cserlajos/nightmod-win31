@@ -17,6 +17,14 @@
 
 static HINSTANCE g_hInstance;
 
+/*---------------------------------------------------------------------------
+ *  Function:   FillAppletInfo
+ *
+ *  Purpose:    Supplies the applet's icon, translated name and description.
+ *
+ *  Parameters:
+ *      lpInfo  [out] Receives the applet information.
+ *---------------------------------------------------------------------------*/
 static void FillAppletInfo(LPNEWCPLINFO lpInfo)
 {
     memset(lpInfo, 0, sizeof(NEWCPLINFO));
@@ -26,6 +34,24 @@ static void FillAppletInfo(LPNEWCPLINFO lpInfo)
     NlLoadLabel(LBL_DESCRIPTION, lpInfo->szInfo, sizeof(lpInfo->szInfo));
 }
 
+/*---------------------------------------------------------------------------
+ *  Function:   LibMain
+ *
+ *  Purpose:    DLL entry point.
+ *
+ *  Parameters:
+ *      hInstance    [in]  Instance of the DLL.
+ *      wDataSeg     [in]  Unused.
+ *      cbHeapSize   [in]  Local heap size; if nonzero, the data segment is
+ *                         unlocked.
+ *      lpszCmdLine  [in]  Unused.
+ *
+ *  Returns:
+ *      1 (success).
+ *
+ *  Side Effects:
+ *      Stores hInstance in g_hInstance.
+ *---------------------------------------------------------------------------*/
 extern "C" int FAR PASCAL LibMain(HINSTANCE hInstance, WORD wDataSeg,
                                   WORD cbHeapSize, LPSTR lpszCmdLine)
 {
@@ -38,6 +64,23 @@ extern "C" int FAR PASCAL LibMain(HINSTANCE hInstance, WORD wDataSeg,
     return 1;
 }
 
+/*---------------------------------------------------------------------------
+ *  Function:   CPlApplet
+ *
+ *  Purpose:    Control Panel entry point of the applet.
+ *
+ *  Parameters:
+ *      hWndCPl  [in]  Control Panel window.
+ *      msg      [in]  CPL_ message.
+ *      lParam1  [in]  Unused.
+ *      lParam2  [out] NEWCPLINFO to fill, for CPL_NEWINQUIRE.
+ *
+ *  Returns:
+ *      TRUE for CPL_INIT, the applet count (1) for CPL_GETCOUNT, otherwise 0.
+ *
+ *  Side Effects:
+ *      CPL_DBLCLK runs the settings dialog.
+ *---------------------------------------------------------------------------*/
 extern "C" LONG CALLBACK _export CPlApplet(HWND hWndCPl, UINT msg,
                                            LPARAM lParam1, LPARAM lParam2)
 {
