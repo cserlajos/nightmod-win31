@@ -79,8 +79,8 @@ LRESULT OnCreate(HWND hWnd)
 
     if (!SetTimer(hWnd, ID_TIMER, TIMER_MS, NULL))
         return -1;
-
     ApplyScheduleColor(hWnd);
+    
     g_bStarted = TRUE;
     return 0;
 }
