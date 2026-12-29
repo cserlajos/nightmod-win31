@@ -1,3 +1,16 @@
+/*****************************************************************************
+ *  FILE:        RESOURCE.H
+ *  PROJECT:     Night Mode - Color Scheduler for Windows 3.1x
+ *  CREATED:     2026-12-23
+ *
+ *  DESCRIPTION:
+ *      Resource and control IDs of the applet. The month grid and its arrows
+ *      are addressed by arithmetic on base IDs.
+ *
+ *  DEPENDENCIES:
+ *      Shared by the C++ sources and NIGHTCPL.RC: keep it to plain #defines.
+ *****************************************************************************/
+
 #define IDI_MAIN            101
 #define IDD_SETTINGS        201
 

@@ -1,3 +1,17 @@
+/*****************************************************************************
+ *  FILE:        NIGHTCPL.CPP
+ *  PROJECT:     Night Mode - Color Scheduler for Windows 3.1x
+ *  CREATED:     2026-12-23
+ *
+ *  DESCRIPTION:
+ *      DLL and Control Panel entry points of the applet. Its name and
+ *      description are supplied at run time, so that they can be translated.
+ *
+ *  DEPENDENCIES:
+ *      Control Panel's CPlApplet protocol (<cpl.h>). The built DLL has to be
+ *      installed as NIGHTCPL.CPL in the Windows SYSTEM directory.
+ *****************************************************************************/
+
 #include "src\nightcpl.h"
 #include <string.h>
 

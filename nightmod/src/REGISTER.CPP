@@ -1,4 +1,17 @@
-/* The /register and /unregister command line switches, used by the installer. */
+/*****************************************************************************
+ *  FILE:        REGISTER.CPP
+ *  PROJECT:     Night Mode - Color Scheduler for Windows 3.1x
+ *  CREATED:     2026-12-23
+ *
+ *  DESCRIPTION:
+ *      The /register and /unregister command line switches, used by the
+ *      installer. Edits the autostart list, keeping other programs' entries,
+ *      and leaves it untouched if it may not fit the buffer.
+ *
+ *  DEPENDENCIES:
+ *      WIN.INI [windows] run=, one line shared by all autostarted programs.
+ *****************************************************************************/
+
 #include "src\nightmod.h"
 #include <string.h>
 

@@ -1,3 +1,17 @@
+/*****************************************************************************
+ *  FILE:        DIALOG.CPP
+ *  PROJECT:     Night Mode - Color Scheduler for Windows 3.1x
+ *  CREATED:     2026-12-23
+ *
+ *  DESCRIPTION:
+ *      Sets up and runs the settings dialog. Hour fields are subclassed to
+ *      reject invalid input, as Windows 3.1 has no numeric edit style.
+ *
+ *  DEPENDENCIES:
+ *      Dialog template in NIGHTCPL.RC, using the custom arrow control from
+ *      SPIN.CPP: its class must be registered before the dialog is created.
+ *****************************************************************************/
+
 #include "src\nightcpl.h"
 
 static void AddSchemeNames(HWND hCombo, HGLOBAL hNames)

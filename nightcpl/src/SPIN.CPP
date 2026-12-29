@@ -1,10 +1,18 @@
-#include "src\nightcpl.h"
+/*****************************************************************************
+ *  FILE:        SPIN.CPP
+ *  PROJECT:     Night Mode - Color Scheduler for Windows 3.1x
+ *  CREATED:     2026-12-23
+ *
+ *  DESCRIPTION:
+ *      Custom control with stacked up/down arrows, in the style of the Control
+ *      Panel applets, as Windows 3.1 has no standard one. Clicks, repeated
+ *      while held, reach the parent as WM_VSCROLL (SB_LINEUP / SB_LINEDOWN).
+ *
+ *  DEPENDENCIES:
+ *      GDI drawing in system colors, mouse capture and a USER timer.
+ *****************************************************************************/
 
-/*
- * Stacked up/down arrows for an hour field, in the style of the Control Panel applets.
- * Windows 3.1 has no standard control for this. Clicks are reported to the parent
- * like those of a vertical scroll bar: WM_VSCROLL with SB_LINEUP or SB_LINEDOWN.
- */
+#include "src\nightcpl.h"
 
 #define ID_REPEAT       1
 #define DELAY_MS        400     /* hold time before repeating */

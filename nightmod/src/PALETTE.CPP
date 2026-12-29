@@ -1,3 +1,20 @@
+/*****************************************************************************
+ *  FILE:        PALETTE.CPP
+ *  PROJECT:     Night Mode - Color Scheduler for Windows 3.1x
+ *  CREATED:     2026-12-05
+ *
+ *  DESCRIPTION:
+ *      Applies the night color scheme and restores the day colors. The day
+ *      colors and current mode are persisted, so a restart at night doesn't
+ *      back up night colors as day colors.
+ *
+ *  DEPENDENCIES:
+ *      CONTROL.INI [color schemes]: 21 comma-separated colors in a fixed
+ *      order, each a hex BGR value (decimal "R G B" is also accepted).
+ *      Writes WIN.INI [colors], the current scheme in CONTROL.INI and state
+ *      sections of NIGHTMOD.INI. SetSysColors alone lasts only the session.
+ *****************************************************************************/
+
 #include "src\nightmod.h"
 #include <stdlib.h>
 #include <string.h>

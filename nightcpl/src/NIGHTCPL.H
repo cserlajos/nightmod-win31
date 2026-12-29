@@ -1,3 +1,17 @@
+/*****************************************************************************
+ *  FILE:        NIGHTCPL.H
+ *  PROJECT:     Night Mode - Color Scheduler for Windows 3.1x
+ *  CREATED:     2026-12-23
+ *
+ *  DESCRIPTION:
+ *      Internal declarations of the Control Panel applet, including the
+ *      SETTINGS structure edited by its dialog.
+ *
+ *  DEPENDENCIES:
+ *      <cpl.h> and NIGHTLIB.H from the sibling nightlib folder. NIGHTLIB.DLL
+ *      functions are imported through NIGHTCPL.DEF.
+ *****************************************************************************/
+
 #ifndef NIGHTCPL_H
 #define NIGHTCPL_H
 

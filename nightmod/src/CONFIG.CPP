@@ -1,3 +1,17 @@
+/*****************************************************************************
+ *  FILE:        CONFIG.CPP
+ *  PROJECT:     Night Mode - Color Scheduler for Windows 3.1x
+ *  CREATED:     2026-12-05
+ *
+ *  DESCRIPTION:
+ *      Holds the scheduler's in-memory copy of the translated labels and the
+ *      12-month schedule. Both stay unset until LoadConfig runs, and are
+ *      refreshed when the applet reports a change.
+ *
+ *  DEPENDENCIES:
+ *      NIGHTLIB.DLL for all label and schedule access to NIGHTMOD.INI.
+ *****************************************************************************/
+
 #include "src\nightmod.h"
 
 typedef struct tagMonthSchedule {

@@ -1,3 +1,16 @@
+/*****************************************************************************
+ *  FILE:        NIGHTLIB.CPP
+ *  PROJECT:     Night Mode - Color Scheduler for Windows 3.1x
+ *  CREATED:     2026-12-23
+ *
+ *  DESCRIPTION:
+ *      Win16 entry point of NIGHTLIB.DLL. It deliberately does nothing beyond
+ *      unlocking the data segment.
+ *
+ *  DEPENDENCIES:
+ *      Called by the Windows loader through the compiler's DLL startup code.
+ *****************************************************************************/
+
 #define NIGHTLIB_BUILD
 #include "src\nightlib.h"
 

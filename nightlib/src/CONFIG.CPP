@@ -1,3 +1,18 @@
+/*****************************************************************************
+ *  FILE:        CONFIG.CPP
+ *  PROJECT:     Night Mode - Color Scheduler for Windows 3.1x
+ *  CREATED:     2026-12-23
+ *
+ *  DESCRIPTION:
+ *      NIGHTMOD.INI access, label and schedule defaults (Budapest), and the
+ *      built-in night schemes. Missing entries are filled in without replacing
+ *      existing ones; schemes are installed only while the INI file is absent.
+ *
+ *  DEPENDENCIES:
+ *      NIGHTMOD.INI in the Windows directory and CONTROL.INI [color schemes].
+ *      The label table must stay in the order of the LBL_ enum in NIGHTLIB.H.
+ *****************************************************************************/
+
 #define NIGHTLIB_BUILD
 #include "src\nightlib.h"
 #include <stdlib.h>

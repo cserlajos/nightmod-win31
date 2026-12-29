@@ -1,3 +1,18 @@
+/*****************************************************************************
+ *  FILE:        NIGHTLIB.H
+ *  PROJECT:     Night Mode - Color Scheduler for Windows 3.1x
+ *  CREATED:     2026-12-23
+ *
+ *  DESCRIPTION:
+ *      Public interface of NIGHTLIB.DLL, plus the label IDs and names shared
+ *      by the scheduler and the Control Panel applet.
+ *
+ *  DEPENDENCIES:
+ *      No import library: each client lists the functions it uses, in upper
+ *      case, under IMPORTS in its .DEF file. Define NIGHTLIB_BUILD only when
+ *      compiling the DLL itself.
+ *****************************************************************************/
+
 #ifndef NIGHTLIB_H
 #define NIGHTLIB_H
 

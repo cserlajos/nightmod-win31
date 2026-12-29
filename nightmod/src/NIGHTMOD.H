@@ -1,3 +1,17 @@
+/*****************************************************************************
+ *  FILE:        NIGHTMOD.H
+ *  PROJECT:     Night Mode - Color Scheduler for Windows 3.1x
+ *  CREATED:     2026-12-05
+ *
+ *  DESCRIPTION:
+ *      Internal declarations shared by the scheduler's modules: global label
+ *      strings, functions and the private quit message.
+ *
+ *  DEPENDENCIES:
+ *      NIGHTLIB.H from the sibling nightlib folder. NIGHTLIB.DLL functions are
+ *      imported through NIGHTMOD.DEF rather than an import library.
+ *****************************************************************************/
+
 #ifndef NIGHTMOD_H
 #define NIGHTMOD_H
 

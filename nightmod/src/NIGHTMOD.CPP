@@ -1,3 +1,17 @@
+/*****************************************************************************
+ *  FILE:        NIGHTMOD.CPP
+ *  PROJECT:     Night Mode - Color Scheduler for Windows 3.1x
+ *  CREATED:     2026-12-05
+ *
+ *  DESCRIPTION:
+ *      Scheduler entry point and message loop. /unregister cleans up and
+ *      exits, while /register carries on into normal startup. A second
+ *      instance only activates the first one.
+ *
+ *  DEPENDENCIES:
+ *      Single-instance detection relies on the Win16 hPrevInstance argument.
+ *****************************************************************************/
+
 #include "src\nightmod.h"
 
 int PASCAL WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance,

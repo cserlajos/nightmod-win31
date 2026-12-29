@@ -1,3 +1,17 @@
+/*****************************************************************************
+ *  FILE:        WINDOW.CPP
+ *  PROJECT:     Night Mode - Color Scheduler for Windows 3.1x
+ *  CREATED:     2026-12-05
+ *
+ *  DESCRIPTION:
+ *      Main window class, creation (minimized) and message dispatch. The class
+ *      icon is swapped to show day or night while the window is minimized.
+ *
+ *  DEPENDENCIES:
+ *      Registered window messages shared with the Control Panel applet
+ *      (configuration changed) and the uninstaller (quit).
+ *****************************************************************************/
+
 #include "src\nightmod.h"
 
 #define CLIENT_W        300

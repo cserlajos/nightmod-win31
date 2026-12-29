@@ -1,3 +1,17 @@
+/*****************************************************************************
+ *  FILE:        CONFIG.CPP
+ *  PROJECT:     Night Mode - Color Scheduler for Windows 3.1x
+ *  CREATED:     2026-12-23
+ *
+ *  DESCRIPTION:
+ *      Loads and saves the applet's settings, lists the available color
+ *      schemes and tells a running scheduler to reload. The scheme list buffer
+ *      grows until all names fit, up to 32767 bytes.
+ *
+ *  DEPENDENCIES:
+ *      CONTROL.INI [color schemes] and NIGHTLIB.DLL (NIGHTMOD.INI).
+ *****************************************************************************/
+
 #include "src\nightcpl.h"
 
 #define SCHEME_LIST_FIRST_SIZE     1024

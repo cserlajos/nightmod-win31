@@ -1,3 +1,16 @@
+/*****************************************************************************
+ *  FILE:        HELPERS.CPP
+ *  PROJECT:     Night Mode - Color Scheduler for Windows 3.1x
+ *  CREATED:     2026-12-23
+ *
+ *  DESCRIPTION:
+ *      Dialog utilities: hour parsing, focus handling, translated captions,
+ *      centering and error messages.
+ *
+ *  DEPENDENCIES:
+ *      NIGHTLIB.DLL for translated labels.
+ *****************************************************************************/
+
 #include "src\nightcpl.h"
 
 /* Reads an hour field. Fails unless it holds a number from 0 to 23. */

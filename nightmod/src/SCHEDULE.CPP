@@ -1,3 +1,17 @@
+/*****************************************************************************
+ *  FILE:        SCHEDULE.CPP
+ *  PROJECT:     Night Mode - Color Scheduler for Windows 3.1x
+ *  CREATED:     2026-12-05
+ *
+ *  DESCRIPTION:
+ *      Decides between day and night from the current month's hours, which may
+ *      wrap past midnight. Colors are applied only when the mode changes, so
+ *      the periodic check doesn't overwrite manual color edits.
+ *
+ *  DEPENDENCIES:
+ *      DOS date and time via <dos.h>.
+ *****************************************************************************/
+
 #include "src\nightmod.h"
 #include <dos.h>
 

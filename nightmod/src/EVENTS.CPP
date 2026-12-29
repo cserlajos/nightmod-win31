@@ -1,3 +1,18 @@
+/*****************************************************************************
+ *  FILE:        EVENTS.CPP
+ *  PROJECT:     Night Mode - Color Scheduler for Windows 3.1x
+ *  CREATED:     2026-12-05
+ *
+ *  DESCRIPTION:
+ *      Window message handlers, including the once-a-minute schedule check.
+ *      Messages still arrive while a message box is open, so configuration
+ *      changes and quit requests are guarded against that re-entrancy.
+ *
+ *  DEPENDENCIES:
+ *      A USER timer, a limited system-wide resource in Windows 3.1: window
+ *      creation fails if none is available.
+ *****************************************************************************/
+
 #include "src\nightmod.h"
 
 #define ICON_SIZE       32

@@ -1,3 +1,17 @@
+/*****************************************************************************
+ *  FILE:        EVENTS.CPP
+ *  PROJECT:     Night Mode - Color Scheduler for Windows 3.1x
+ *  CREATED:     2026-12-23
+ *
+ *  DESCRIPTION:
+ *      Settings dialog handlers for initialization, the hour arrows and the
+ *      buttons. OK validates every field before anything is written.
+ *
+ *  DEPENDENCIES:
+ *      NIGHTLIB.DLL for translated labels. The arrows report clicks as
+ *      WM_VSCROLL, and control IDs follow the offsets in RESOURCE.H.
+ *****************************************************************************/
+
 #include "src\nightcpl.h"
 
 /* Validates every field before writing anything. Returns FALSE to keep the dialog open. */
