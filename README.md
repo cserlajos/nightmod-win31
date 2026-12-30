@@ -10,7 +10,7 @@ it saves your day colors and applies your night scheme. When day returns, it res
 - **Night Mode Scheduler** (`nightmod\`): the scheduler application described in this document.
 - **Control Panel applet** (`nightcpl\`): a settings panel that edits the `NIGHTMOD.INI` file used by Night Mode.
 - **Shared library** (`nightlib\`): `NIGHTLIB.DLL`, used by both of the above. It handles `NIGHTMOD.INI`, the English label texts, the first-run setup and the built-in night schemes.
-- **Installer** (`nightins\`): the Inno Setup script which builds `SETUP.EXE`, and the `README.TXT` it installs.
+- **Installer** (`nightins\`): the Inno Setup script which builds `SETUP.EXE`, and the `README.TXT` and `LICENSE.TXT` it installs. `LICENSE.TXT` is a copy of [LICENSE](LICENSE).
 - `docs\`: documentation images.
 
 ## Features
@@ -84,7 +84,8 @@ The installer is built with the 16-bit edition of [Inno Setup 1.2.16](https://fi
 
 Before installing over an existing copy, exit the scheduler and close Control Panel. Then run `SETUP.EXE`. It:
 
-- installs `NIGHTMOD.EXE` and `README.TXT` to the chosen directory (default `C:\NIGHTMOD`);
+- shows the license, which you have to accept to continue;
+- installs `NIGHTMOD.EXE`, `README.TXT` and `LICENSE.TXT` to the chosen directory (default `C:\NIGHTMOD`);
 - installs `NIGHTLIB.DLL` and `NIGHTCPL.CPL` to the Windows `SYSTEM` directory;
 - adds Night Mode to the `run=` line of `WIN.INI`, so that it starts with Windows, and starts it right away;
 - creates a Program Manager group with icons for the scheduler, the readme and the uninstaller.

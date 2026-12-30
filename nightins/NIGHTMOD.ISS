@@ -7,6 +7,7 @@ AppName=Night Mode
 AppVerName=Night Mode 1.0
 DefaultDirName=C:\NIGHTMOD
 DefaultGroupName=Night Mode
+LicenseFile=LICENSE.TXT
 ; Only Windows / WfW 3.1x is supported
 MinVersion=3.1,0
 OnlyBelowVersion=4.0,0
@@ -16,6 +17,7 @@ Source: "..\nightmod\bin\nightmod.exe"; DestDir: "{app}"
 Source: "..\nightlib\bin\nightlib.dll"; DestDir: "{sys}"
 Source: "..\nightcpl\bin\nightcpl.dll"; DestDir: "{sys}"; DestName: "nightcpl.cpl"
 Source: "README.TXT"; DestDir: "{app}"
+Source: "LICENSE.TXT"; DestDir: "{app}"
 
 [Icons]
 ; The uninstall icon is added by Setup itself.

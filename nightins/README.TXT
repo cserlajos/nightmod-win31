@@ -57,6 +57,7 @@ In the Night Mode directory (default C:\NIGHTMOD):
 
   NIGHTMOD.EXE   The scheduler
   README.TXT     This file
+  LICENSE.TXT    The license
   UNINS000.EXE   The uninstaller
   UNINS000.DAT   Uninstall information
   UNINS000.MSG   Uninstaller messages
